@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Alpine hides x-cloak elements until it has initialised. */
+    [x-cloak] {
+        display: none !important;
+    }
+
+    body {
+        @apply bg-cream text-bark-800 font-sans antialiased bg-paper-grain;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply font-display text-bark-900;
+    }
+
+    /* Keyboard focus only, so mouse users do not see rings on every click. */
+    :focus-visible {
+        @apply outline-none ring-2 ring-clay-500 ring-offset-2 ring-offset-cream rounded-sm;
+    }
+}
+
+@layer components {
+    .wrap {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold
+               transition duration-200 focus-visible:ring-2 focus-visible:ring-offset-2
+               disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-primary {
+        @apply btn bg-clay-600 text-cream shadow-soft hover:bg-clay-700 hover:shadow-lift
+               focus-visible:ring-clay-600 active:translate-y-px;
+    }
+
+    .btn-secondary {
+        @apply btn border border-bark-300 bg-white text-bark-800 hover:border-clay-400 hover:text-clay-700
+               focus-visible:ring-clay-500 active:translate-y-px;
+    }
+
+    .btn-ghost {
+        @apply btn text-bark-700 hover:bg-sand/60 focus-visible:ring-bark-400;
+    }
+
+    .btn-danger {
+        @apply btn border border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100
+               focus-visible:ring-rose-500 active:translate-y-px;
+    }
+
+    .btn-sm {
+        @apply px-4 py-2 text-xs;
+    }
+
+    .btn-xs {
+        @apply rounded-full px-2.5 py-1 text-xs;
+    }
+
+    .card {
+        @apply rounded-3xl border border-bark-200/70 bg-white shadow-soft;
+    }
+
+    .card-hover {
+        @apply transition duration-300 hover:-translate-y-1 hover:shadow-lift;
+    }
+
+    .label {
+        @apply mb-1.5 block text-sm font-medium text-bark-700;
+    }
+
+    .input {
+        @apply w-full rounded-2xl border-bark-300 bg-white px-4 py-2.5 text-sm text-bark-900 shadow-inset
+               placeholder:text-bark-400 focus:border-clay-500 focus:ring-2 focus:ring-clay-500/30;
+    }
+
+    .input-error {
+        @apply border-rose-400 focus:border-rose-500 focus:ring-rose-500/30;
+    }
+
+    .hint {
+        @apply mt-1 text-xs text-bark-500;
+    }
+
+    .error {
+        @apply mt-1 text-xs font-medium text-rose-600;
+    }
+
+    .link {
+        @apply font-medium text-clay-700 underline decoration-clay-300 underline-offset-2 transition hover:text-clay-800 hover:decoration-clay-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-clay-400 focus-visible:ring-offset-2;
+    }
+
+    .chip {
+        @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
+    }
+
+    .badge-soft {
+        @apply chip bg-clay-50 text-clay-700 ring-1 ring-inset ring-clay-200;
+    }
+
+    .badge-leaf {
+        @apply chip bg-leaf-100 text-leaf-700 ring-1 ring-inset ring-leaf-500/25;
+    }
+
+    .section-title {
+        @apply font-display text-3xl leading-tight text-bark-900 sm:text-4xl;
+    }
+
+    .eyebrow {
+        @apply text-xs font-semibold uppercase tracking-[0.2em] text-clay-600;
+    }
+
+    .prose-craft p {
+        @apply mb-4 leading-relaxed text-bark-700;
+    }
+
+    .prose-craft p:last-child {
+        @apply mb-0;
+    }
+
+    .divider-dots {
+        background-image: radial-gradient(circle, rgba(158, 124, 93, 0.5) 1px, transparent 1px);
+        background-size: 10px 10px;
+        background-repeat: repeat-x;
+        background-position: center;
+    }
+}

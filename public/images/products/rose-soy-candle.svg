@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Rose &amp; Vanilla Soy Candle">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#F7E4E6"/>
+<stop offset="100%" stop-color="#EFC9CE"/>
+</linearGradient>
+<filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#5B4636" flood-opacity="0.2"/>
+</filter>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<g opacity="0.45">
+<circle cx="116" cy="122" r="88" fill="#FFFFFF" opacity="0.2"/>
+<circle cx="706" cy="690" r="124" fill="#FFFFFF" opacity="0.13"/>
+</g>
+<g filter="url(#soft)"><rect x="316" y="300" width="168" height="250" rx="26" fill="#C97F92"/>
+<rect x="316" y="300" width="168" height="26" rx="13" fill="#94545F" opacity="0.35"/>
+<line x1="400" y1="286" x2="400" y2="252" stroke="#94545F" stroke-width="8" stroke-linecap="round"/>
+<path d="M400 196c26 30 38 48 38 66a38 38 0 0 1-76 0c0-18 12-36 38-66z" fill="#E8788F"/>
+<path d="M400 224c12 15 18 24 18 33a18 18 0 0 1-36 0c0-9 6-18 18-33z" fill="#FBD0DA"/>
+<path d="M318 360h164" stroke="#94545F" stroke-width="5" opacity="0.25"/></g>
+<rect x="0" y="614" width="800" height="186" fill="#FFFFFF" opacity="0.88"/>
+<text x="400" y="692" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#4A3728" text-anchor="middle">Rose &amp; Vanilla Soy Candle</text>
+<text x="400" y="744" font-family="Verdana, Geneva, sans-serif" font-size="20" letter-spacing="6" fill="#C97F92" text-anchor="middle">HANDCRAFTED</text>
+</svg>

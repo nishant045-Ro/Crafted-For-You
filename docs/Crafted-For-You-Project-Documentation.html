@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crafted For You — Project Documentation</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 16mm 16mm; }
+  @page :first { margin: 0; }
+
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.6pt; line-height: 1.5; color: #33302b; margin: 0;
+  }
+
+  /* ---------- Cover ---------- */
+  .cover {
+    height: 297mm; width: 210mm; page-break-after: always;
+    background: linear-gradient(160deg, #fdfaf4 0%, #f6ede0 45%, #efe0cd 100%);
+    padding: 30mm 20mm 24mm; position: relative; display: flex; flex-direction: column;
+  }
+  .cover::after {
+    content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 70mm;
+    background: #b4633f;
+  }
+  .cover-badge {
+    display: inline-block; border: 1.4pt solid #b4633f; color: #b4633f;
+    padding: 4pt 12pt; border-radius: 20pt; font-size: 8.5pt;
+    letter-spacing: 2.2pt; text-transform: uppercase; font-weight: 700; margin-bottom: 14pt;
+  }
+  .cover h1 { font-size: 40pt; margin: 0; color: #2f2a24; letter-spacing: -1pt; line-height: 1.08; font-weight: 700; }
+  .cover h2 { font-size: 14pt; margin: 8pt 0 0; color: #8a7a68; font-weight: 400; font-style: italic; }
+  .cover-rule { width: 62pt; height: 3pt; background: #b4633f; margin: 20pt 0; }
+  .cover p.lead { font-size: 11pt; color: #5a5147; max-width: 130mm; line-height: 1.65; }
+  .cover-meta { margin-top: auto; position: relative; z-index: 2; color: #fff; }
+  .cover-meta table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  .cover-meta td { padding: 3.5pt 0; border-bottom: .5pt solid rgba(255,255,255,.28); }
+  .cover-meta td:first-child { width: 34%; text-transform: uppercase; letter-spacing: 1.1pt; font-size: 7.6pt; opacity: .85; }
+  .cover-meta tr:last-child td { border-bottom: none; }
+
+  /* ---------- Structure ---------- */
+  h1.sec {
+    font-size: 19pt; color: #2f2a24; margin: 0 0 4pt; padding-bottom: 7pt;
+    border-bottom: 2.2pt solid #b4633f; page-break-after: avoid; font-weight: 700;
+  }
+  .sec-num { color: #b4633f; font-weight: 700; }
+  h2 { font-size: 12.5pt; color: #8a5a33; margin: 16pt 0 6pt; page-break-after: avoid; font-weight: 700; }
+  h3 { font-size: 10.4pt; color: #5a5147; margin: 12pt 0 4pt; page-break-after: avoid; font-weight: 700; }
+  p { margin: 0 0 7pt; text-align: justify; }
+  ul, ol { margin: 0 0 8pt; padding-left: 17pt; }
+  li { margin-bottom: 3.5pt; }
+  .page-break { page-break-before: always; }
+  .avoid { page-break-inside: avoid; }
+
+  /* ---------- Tables ---------- */
+  table.data { width: 100%; border-collapse: collapse; margin: 8pt 0 12pt; font-size: 8.5pt; }
+  table.data th {
+    background: #b4633f; color: #fff; text-align: left; padding: 5.5pt 7pt;
+    font-size: 7.8pt; text-transform: uppercase; letter-spacing: .8pt; font-weight: 600;
+  }
+  table.data td { padding: 4.5pt 7pt; border-bottom: .5pt solid #e3d8c8; vertical-align: top; }
+  table.data tr:nth-child(even) td { background: #faf6ef; }
+  table.data td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.data code { font-size: 7.8pt; }
+
+  /* ---------- Callouts ---------- */
+  .box { padding: 9pt 11pt; border-radius: 5pt; margin: 9pt 0; page-break-inside: avoid; font-size: 9pt; }
+  .box.warn { background: #fdf3e7; border-left: 3.5pt solid #c8873a; }
+  .box.key  { background: #eef4ec; border-left: 3.5pt solid #5c7f4e; }
+  .box.note { background: #eef2f7; border-left: 3.5pt solid #4a6b8a; }
+  .box b { display: block; margin-bottom: 2.5pt; }
+
+  code, .mono { font-family: "Consolas", "Courier New", monospace; font-size: 8.4pt; }
+  p code, li code, td code { background: #f2ece1; padding: 0.5pt 3pt; border-radius: 2.5pt; color: #7a4520; }
+
+  .grid2 { display: flex; gap: 11pt; }
+  .grid2 > * { flex: 1; }
+
+  .stat-row { display: flex; gap: 7pt; margin: 11pt 0 13pt; }
+  .stat {
+    flex: 1; background: #faf6ef; border: .6pt solid #e3d8c8; border-radius: 5pt;
+    padding: 8pt 5pt; text-align: center;
+  }
+  .stat .n { font-size: 16pt; font-weight: 700; color: #b4633f; line-height: 1.1; }
+  .stat .l { font-size: 6.9pt; color: #7a7268; text-transform: uppercase; letter-spacing: .6pt; margin-top: 2.5pt; }
+
+  pre {
+    background: #2f2a24; color: #f0e9dd; padding: 9pt 11pt; border-radius: 5pt;
+    font-family: "Consolas", monospace; font-size: 7.9pt; line-height: 1.48;
+    overflow: hidden; margin: 8pt 0 12pt; page-break-inside: avoid;
+  }
+  pre .c { color: #a3947e; }
+  pre .k { color: #e2a35f; }
+  pre .s { color: #a8c98a; }
+
+  .flow { font-size: 8.2pt; text-align: center; margin: 10pt 0; page-break-inside: avoid; }
+  .flow span {
+    display: inline-block; background: #f2ece1; border: .6pt solid #d8c9b2;
+    border-radius: 4pt; padding: 4pt 7pt; margin: 2.5pt 1.5pt;
+  }
+  .flow .arw { background: none; border: none; color: #b4633f; font-weight: 700; padding: 0 1pt; }
+
+  .toc li { margin-bottom: 5pt; font-size: 9.6pt; }
+  .toc .n { display: inline-block; width: 26pt; color: #b4633f; font-weight: 700; }
+  .toc a { color: #33302b; text-decoration: none; }
+
+  .chk { list-style: none; padding-left: 0; }
+  .chk li { padding-left: 15pt; position: relative; }
+  .chk li::before { content: "✓"; position: absolute; left: 0; color: #5c7f4e; font-weight: 700; }
+
+  footer { position: fixed; bottom: 0; left: 0; right: 0; text-align: center;
+           font-size: 7pt; color: #9a9086; padding-top: 3pt; border-top: .5pt solid #e3d8c8; }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<div class="cover">
+  <span class="cover-badge">Final Year Project &nbsp;·&nbsp; Documentation</span>
+  <h1>Crafted For You</h1>
+  <h2>A Handmade Personalized Gift Box E-Commerce System</h2>
+  <div class="cover-rule"></div>
+  <p class="lead">
+    A complete e-commerce web application for a local handmade gift business, built around a
+    configurable gift-box builder where a customer composes their own box — choosing the size,
+    the wrapping style, the contents, and optional personalization — with the price calculated
+    on the server so it can never be tampered with.
+  </p>
+
+  <div style="margin-top:22pt">
+    <table class="data" style="background:rgba(255,255,255,.55)">
+      <tr><td style="font-weight:700;width:32%">Project Type</td><td>Full-stack web application (Laravel)</td></tr>
+      <tr><td style="font-weight:700">Domain</td><td>E-commerce &mdash; Handmade / Personalized Gifts</td></tr>
+      <tr><td style="font-weight:700">Core Feature</td><td>Custom gift-box builder with dynamic pricing</td></tr>
+      <tr><td style="font-weight:700">Technology</td><td>Laravel 12, PHP 8.2, MySQL, Tailwind CSS 4, Alpine.js, Vite</td></tr>
+      <tr><td style="font-weight:700">Codebase</td><td>10,641 lines across 190 files (187 PHP / Blade / test files plus 3 CSS &amp; JS files)</td></tr>
+      <tr><td style="font-weight:700">Test Suite</td><td>63 automated tests, 225 assertions, all passing</td></tr>
+    </table>
+  </div>
+
+  <div class="cover-meta">
+    <table>
+      <tr><td>Submitted By</td><td style="font-weight:700">&mdash;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
+      <tr><td>Roll / Student ID</td><td>&nbsp;</td></tr>
+      <tr><td>Submitted To</td><td>&nbsp;</td></tr>
+      <tr><td>Institution</td><td>&nbsp;</td></tr>
+      <tr><td>Date</td><td>&nbsp;</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ================= TOC ================= -->
+<h1 class="sec">Table of Contents</h1>
+<ol class="toc" style="list-style:none; padding-left:0">
+  <li><span class="n">1.</span> <a href="#s1">Introduction &amp; Problem Statement</a></li>
+  <li><span class="n">2.</span> <a href="#s2">Objectives &amp; Scope</a></li>
+  <li><span class="n">3.</span> <a href="#s3">System Analysis</a></li>
+  <li><span class="n">4.</span> <a href="#s4">Technology Stack</a></li>
+  <li><span class="n">5.</span> <a href="#s5">Database Design</a></li>
+  <li><span class="n">6.</span> <a href="#s6">Architecture &amp; Folder Structure</a></li>
+  <li><span class="n">7.</span> <a href="#s7">Core Modules</a></li>
+  <li><span class="n">8.</span> <a href="#s8">The Gift-Box Builder (Main Feature)</a></li>
+  <li><span class="n">9.</span> <a href="#s9">Cart, Checkout &amp; Order Management</a></li>
+  <li><span class="n">10.</span> <a href="#s10">Admin Panel</a></li>
+  <li><span class="n">11.</span> <a href="#s11">User Interface &amp; Design System</a></li>
+  <li><span class="n">12.</span> <a href="#s12">Security Implementation</a></li>
+  <li><span class="n">13.</span> <a href="#s13">Routing Reference</a></li>
+  <li><span class="n">14.</span> <a href="#s14">Seed Data</a></li>
+  <li><span class="n">15.</span> <a href="#s15">Testing</a></li>
+  <li><span class="n">16.</span> <a href="#s16">Bugs Found &amp; Resolved</a></li>
+  <li><span class="n">17.</span> <a href="#s17">Installation &amp; Running</a></li>
+  <li><span class="n">18.</span> <a href="#s18">Presentation Preparation</a></li>
+  <li><span class="n">19.</span> <a href="#s19">Limitations &amp; Future Enhancement</a></li>
+  <li><span class="n">20.</span> <a href="#s20">Conclusion</a></li>
+</ol>
+
+<!-- ================= 1 ================= -->
+<div class="page-break"></div>
+<h1 class="sec" id="s1"><span class="sec-num">1.</span> Introduction &amp; Problem Statement</h1>
+
+<h2>1.1 Background</h2>
+<p>
+Handmade gift businesses in Nepal sell the same fixed products that everyone else sells, and
+customers have no way to influence what ends up in the parcel. A customer who wants to send a
+birthday gift has to guess which candle, which soap, and which box the shop will choose, and
+hopes for the best. The shop owner, in turn, has no structured way to track which orders are
+waiting to be crafted, which are being packed, or which have already shipped.
+</p>
+<p>
+Existing generic e-commerce templates solve checkout, but none of them handle the actual
+difficulty of a handmade business: <strong>every order is different</strong>. A candle shop can
+model its catalogue as a flat list of products. A gift-box business cannot, because the product
+is a <em>composition</em> &mdash; a container, a wrapping style, a set of chosen items, and often
+a personal message. The price is not on a shelf; it is derived from a configuration the customer
+builds.
+</p>
+
+<h2>1.2 Problem Statement</h2>
+<p>The project addresses five concrete gaps:</p>
+<ol>
+  <li><strong>No configuration mechanism.</strong> Customers cannot compose their own gift box.
+      They can only buy pre-decided boxes, if those exist at all.</li>
+  <li><strong>No trustworthy pricing.</strong> A composed box has a price that depends on the
+      size, style, contents and personalization chosen. If the client computes it, it can be
+      forged.</li>
+  <li><strong>No production visibility.</strong> The owner cannot see which orders are being
+      crafted, packed, or shipped, and cannot tell a customer where their parcel is.</li>
+  <li><strong>No craft-level catalogue.</strong> Products, categories, artisans, box options and
+      personalization options are unstructured, so adding a new option means changing code.</li>
+  <li><strong>No order audit trail.</strong> When an order changes hands there is no record of
+      who moved it, when, or from which status.</li>
+</ol>
+
+<div class="box key">
+  <b>The central problem this project solves</b>
+  How can a customer compose a personalised gift box in the browser while the server remains the
+  single authority on capacity, price and stock &mdash; and how can the resulting order be tracked
+  through a real craft workflow rather than a generic &ldquo;shipped / delivered&rdquo; pair?
+</div>
+
+<!-- ================= 2 ================= -->
+<h1 class="sec" id="s2"><span class="sec-num">2.</span> Objectives &amp; Scope</h1>
+
+<h2>2.1 Objectives</h2>
+<table class="data">
+  <tr><th style="width:6%">#</th><th style="width:34%">Objective</th><th>How it was achieved</th></tr>
+  <tr><td class="num">1</td><td>Let a customer build a custom gift box online</td><td>Interactive Alpine.js builder with live capacity and price feedback</td></tr>
+  <tr><td class="num">2</td><td>Make the server the sole authority on price</td><td>All pricing recomputed in <code>GiftBoxService</code>; posted prices ignored entirely</td></tr>
+  <tr><td class="num">3</td><td>Model a craft business, not a warehouse</td><td>Six-state order pipeline: pending &rarr; crafting &rarr; packed &rarr; shipped &rarr; delivered (+ cancelled)</td></tr>
+  <tr><td class="num">4</td><td>Support guests and registered customers equally</td><td>Session carts merged into the user cart automatically on login</td></tr>
+  <tr><td class="num">5</td><td>Give the owner full control without touching code</td><td>Admin CRUD for products, categories, artisans, box sizes, styles, personalization, orders</td></tr>
+  <tr><td class="num">6</td><td>Keep stock accurate under real usage</td><td>Stock decremented on order, restored on cancellation, restored by <code>product_id</code></td></tr>
+  <tr><td class="num">7</td><td>Record who changed an order and when</td><td><code>order_status_histories</code> audit table written on every transition</td></tr>
+  <tr><td class="num">8</td><td>Present a professional, handcrafted brand</td><td>Custom design system &mdash; cream, kraft, terracotta palette with serif headings</td></tr>
+</table>
+
+<h2>2.2 Scope</h2>
+<div class="grid2">
+  <div>
+    <h3>In Scope &mdash; Delivered</h3>
+    <ul class="chk">
+      <li>Product catalogue, categories, search, filter, sort</li>
+      <li>Custom gift-box builder (size, style, contents, personalization)</li>
+      <li>Server-authoritative pricing and capacity validation</li>
+      <li>Guest cart + automatic merge on login</li>
+      <li>Checkout with saved addresses and 3 payment methods</li>
+      <li>Order history, status timeline, customer cancellation</li>
+      <li>Full admin panel with 6 resource managers plus order workflow</li>
+      <li>Order status workflow + audit trail</li>
+      <li>Artisan / maker profiles and verification</li>
+      <li>Authentication (register, login, verify, reset password)</li>
+      <li>Soft deletes with restore for products</li>
+      <li>63 automated tests</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Deliberately Out of Scope</h3>
+    <ul>
+      <li><strong>Product reviews &amp; ratings</strong> &mdash; deferred; requires moderation
+          workflow and abuse handling</li>
+      <li><strong>Coupon / discount codes</strong> &mdash; deferred; the schema carries a
+          <code>discount</code> column ready for it</li>
+      <li><strong>Wishlist</strong> &mdash; deferred as a non-essential feature</li>
+      <li><strong>Live payment gateway</strong> &mdash; eSewa / Khalti are simulated with
+          generated transaction IDs; a real gateway needs merchant onboarding</li>
+      <li><strong>Email delivery</strong> &mdash; mail is logged, not sent</li>
+    </ul>
+    <div class="box note" style="margin-top:10pt">
+      <b>Why defer these?</b>
+      They add breadth but not depth. The project's value is in the builder, the pricing engine
+      and the order workflow. Reviews and coupons would have consumed time that went into those
+      instead.
+    </div>
+  </div>
+</div>
+
+<!-- ================= 3 ================= -->
+<div class="page-break"></div>
+<h1 class="sec" id="s3"><span class="sec-num">3.</span> System Analysis</h1>
+
+<h2>3.1 Use-Case Diagram (textual)</h2>
+<table class="data">
+  <tr><th style="width:20%">Actor</th><th>Use Cases</th></tr>
+  <tr>
+    <td><strong>Guest Visitor</strong></td>
+    <td>Browse home &rarr; Browse shop &rarr; Search / filter / sort products &rarr; View product detail &rarr; Browse artisan profiles &rarr; Build a custom gift box &rarr; Add items to cart &rarr; Update / remove cart lines &rarr; Register or log in</td>
+  </tr>
+  <tr>
+    <td><strong>Customer</strong></td>
+    <td>Everything a guest can do, plus: Manage saved addresses &rarr; Checkout &rarr; Choose payment method &rarr; Place order &rarr; View order history &rarr; View order status timeline &rarr; Cancel a pending order &rarr; Edit profile / change password &rarr; Delete account</td>
+  </tr>
+  <tr>
+    <td><strong>Admin</strong></td>
+    <td>View dashboard statistics &rarr; Manage products (CRUD, soft delete, restore, feature, toggle) &rarr; Manage categories &rarr; Manage box sizes &rarr; Manage box styles &rarr; Manage personalization options &rarr; Manage artisans (verify/unverify) &rarr; View all orders &rarr; Advance order status &rarr; Cancel orders &rarr; View revenue &amp; low-stock reports</td>
+  </tr>
+  <tr>
+    <td><strong>System (automated)</strong></td>
+    <td>Recalculate box price server-side &rarr; Enforce box capacity &rarr; Enforce stock limits &rarr; Decrement stock on order &rarr; Restore stock on cancellation &rarr; Merge guest cart into user cart on login &rarr; Record status history on every transition</td>
+  </tr>
+</table>
+
+<h2>3.2 Business Rules</h2>
+<table class="data">
+  <tr><th style="width:38%">Rule</th><th>Detail</th></tr>
+  <tr><td>Box capacity</td><td>Total item count in a box may not exceed the size's capacity (3 / 5 / 8 / 12)</td></tr>
+  <tr><td>Box must not be empty</td><td>A gift box with zero contents is rejected</td></tr>
+  <tr><td>Price is server-computed</td><td>Client-submitted prices are never read; every total is recalculated</td></tr>
+  <tr><td>Quantity clamped to stock</td><td>Requested quantity is reduced to available stock, never below</td></tr>
+  <tr><td>Inactive / deleted products excluded</td><td>Soft-deleted or hidden products cannot be priced into a box</td></tr>
+  <tr><td>Personalization length limit</td><td>Text length validated against the option's <code>max_length</code></td></tr>
+  <tr><td>Flat shipping fee</td><td>Rs 150 per order</td></tr>
+  <tr><td>Free shipping threshold</td><td>Orders of Rs 5,000 or more ship free</td></tr>
+  <tr><td>Status transitions are legal-only</td><td>Illegal jumps (e.g. pending &rarr; delivered) are rejected</td></tr>
+  <tr><td>Customer cancellation window</td><td>Only <code>pending</code> orders can be cancelled by the customer</td></tr>
+  <tr><td>COD is unpaid on placement</td><td>Cash-on-delivery starts <code>unpaid</code>; wallets start <code>paid</code></td></tr>
+  <tr><td>Stock restores on cancellation</td><td>Both the boxed product and every box content are restored by ID</td></tr>
+  <tr><td>Box size/style in use cannot be deleted</td><td>Protected once a customer has configured a box with it</td></tr>
+</table>
+
+<h2>3.3 Data Flow &mdash; Placing an Order</h2>
+<div class="flow">
+  <span>Cart</span><span class="arw">&rarr;</span><span>Checkout form</span><span class="arw">&rarr;</span><span>PlaceOrderRequest validation</span><span class="arw">&rarr;</span><span>Address ownership check</span><span class="arw">&rarr;</span><span>Stock re-check</span><span class="arw">&rarr;</span><span>DB transaction</span><span class="arw">&rarr;</span><span>Create order</span><span class="arw">&rarr;</span><span>Copy items &amp; decrement stock</span><span class="arw">&rarr;</span><span>Record status history</span><span class="arw">&rarr;</span><span>Empty cart</span><span class="arw">&rarr;</span><span>Redirect to order</span>
+</div>
+<p>
+Steps 6&ndash;11 run inside a single database transaction. If any step throws, the whole order is
+rolled back, so a partially-created order with decremented stock is not possible. Stock is
+re-checked <em>inside</em> the transaction to prevent two simultaneous checkouts from overselling
+the last unit.
+</p>
+
+<!-- ================= 4 ================= -->
+<h1 class="sec" id="s4"><span class="sec-num">4.</span> Technology Stack</h1>
+<table class="data">
+  <tr><th style="width:20%">Layer</th><th style="width:26%">Technology</th><th>Version &amp; Why</th></tr>
+  <tr><td rowspan="3"><strong>Backend</strong></td><td>Laravel</td><td>12.x &mdash; the current major release; first-party auth scaffolding, clean MVC structure, first-class testing</td></tr>
+  <tr><td>PHP</td><td>8.2 &mdash; enums, readonly properties, typed class constants used throughout</td></tr>
+  <tr><td>Eloquent ORM</td><td>Query builder, relationships, accessors, soft deletes, query scopes</td></tr>
+  <tr><td rowspan="2"><strong>Frontend</strong></td><td>Blade</td><td>Server-rendered; component-based layout reused across 70 templates</td></tr>
+  <tr><td>Tailwind CSS</td><td>4.x &mdash; utility-first styling with a custom theme layer</td></tr>
+  <tr><td rowspan="2"><strong>Interactivity</strong></td><td>Alpine.js</td><td>&mdash; ~15&nbsp;KB declarative reactivity; powers the builder without a build-heavy SPA</td></tr>
+  <tr><td>Vite</td><td>7.x &mdash; asset bundling and hot reload during development</td></tr>
+  <tr><td><strong>Database</strong></td><td>MySQL (MariaDB)</td><td>Relational integrity with foreign keys, cascade deletes, ENUM constraints, transactions</td></tr>
+  <tr><td><strong>Testing</strong></td><td>Pest + PHPUnit</td><td>Readable test syntax; 63 tests / 225 assertions; in-memory SQLite for speed and isolation</td></tr>
+  <tr><td><strong>Assets</strong></td><td>SVG</td><td>48 hand-authored SVGs &mdash; resolution-independent, tiny, no binary dependencies</td></tr>
+</table>
+
+<div class="box key">
+  <b>Architectural choice: why no JavaScript framework?</b>
+  Only two parts of this application need client-side logic: the gift-box builder and the cart
+  quantity fields. Alpine.js covers both in a fraction of the weight of React or Vue, and because
+  everything is server-rendered the pages work without JavaScript for browsing, and degrade
+  gracefully rather than showing a blank screen. This kept the entire frontend at 7 lines of
+  hand-written JavaScript.
+</div>
+
+<!-- ================= 5 ================= -->
+<div class="page-break"></div>
+<h1 class="sec" id="s5"><span class="sec-num">5.</span> Database Design</h1>
+<p>
+The schema contains <strong>14 domain tables</strong> across 17 migration files, plus Laravel's
+framework tables. Foreign keys use <code>cascadeOnDelete</code> so removing a cart removes its
+items and their contents automatically. ENUM columns are used where the value set is fixed and
+business-defined (order status, payment status, item type, personalization type), which makes
+invalid states impossible at the database level rather than only in application code.
+</p>
+
+<h2>5.1 Entity Relationship Overview</h2>
+<pre><span class="c">// Relationships (one-to-many unless noted)</span>
+<span class="k">User</span> ─┬─<span class="k">Address</span>            <span class="c">one user → many saved delivery addresses</span>
+       ├─<span class="k">Order</span>              <span class="c">one user → many orders</span>
+       └─<span class="k">Cart</span>               <span class="c">one user → one active cart</span>
+
+<span class="k">Category</span> ──<span class="k">Product</span>          <span class="c">one category → many products</span>
+<span class="k">Artisan</span>   ──<span class="k">Product</span>          <span class="c">one artisan → many products (nullable)</span>
+
+<span class="k">Cart</span> ──<span class="k">CartItem</span>          <span class="c">polymorphic: item_type = 'product' | 'gift_box'</span>
+<span class="k">CartItem</span> ──<span class="k">CartItemContent</span>  <span class="c">only for gift boxes: the products inside</span>
+<span class="c">           │</span>
+<span class="c">           └─→ BoxSize / BoxStyle / PersonalizationOption (all nullable)</span>
+
+<span class="k">Order</span> ─┬─<span class="k">OrderItem</span>           <span class="c">snapshot of what was bought, at what price</span>
+       └─<span class="k">OrderStatusHistory</span>  <span class="c">audit trail: from → to, note, who, when</span></pre>
+
+<h2>5.2 Core Table Reference</h2>
+
+<h3>users</h3>
+<table class="data">
+  <tr><th>Column</th><th>Type</th><th>Notes</th></tr>
+  <tr><td>id</td><td>bigint unsigned, PK</td><td>auto increment</td></tr>
+  <tr><td>name / email / password</td><td>varchar / varchar / varchar</td><td>email unique, password bcrypt hashed</td></tr>
+  <tr><td><strong>role</strong></td><td>varchar</td><td><code>admin</code> | <code>customer</code> &mdash; drives the <code>admin</code> middleware</td></tr>
+  <tr><td>phone / province / city / avatar</td><td>varchar</td><td>optional profile fields</td></tr>
+  <tr><td>email_verified_at</td><td>timestamp</td><td>nullable; email verification</td></tr>
+</table>
+
+<h3>products</h3>
+<table class="data">
+  <tr><th>Column</th><th>Type</th><th>Notes</th></tr>
+  <tr><td>id</td><td>bigint unsigned, PK</td><td></td></tr>
+  <tr><td>category_id</td><td>FK &rarr; categories</td><td>required; indexed</td></tr>
+  <tr><td>artisan_id</td><td>FK &rarr; artisans</td><td>nullable &mdash; not every product is attributed</td></tr>
+  <tr><td>name / slug / sku</td><td>varchar</td><td>slug used in URLs; SKU unique (e.g. <code>CFY-SAN-1000</code>)</td></tr>
+  <tr><td>price / sale_price</td><td>decimal(10,2)</td><td><code>current_price</code> accessor returns sale price when set</td></tr>
+  <tr><td>stock</td><td>int unsigned</td><td>decremented on order, restored on cancel</td></tr>
+  <tr><td>lead_time_days</td><td>smallint unsigned</td><td>craft lead time, shown on the product page</td></tr>
+  <tr><td>is_active / is_featured</td><td>tinyint</td><td>shop visibility and home-page feature flag</td></tr>
+  <tr><td>deleted_at</td><td>timestamp</td><td>soft delete &mdash; restorable from the admin panel</td></tr>
+</table>
+
+<h3>cart_items &mdash; the polymorphic heart of the cart</h3>
+<table class="data">
+  <tr><th>Column</th><th>Type</th><th>Notes</th></tr>
+  <tr><td>cart_id</td><td>FK &rarr; carts</td><td>cascade on delete</td></tr>
+  <tr><td><strong>item_type</strong></td><td>ENUM('product','gift_box')</td><td>discriminator: a plain product vs a composed box</td></tr>
+  <tr><td>product_id</td><td>FK &rarr; products</td><td>set only when <code>item_type = 'product'</code></td></tr>
+  <tr><td>box_size_id / box_style_id</td><td>FK &rarr; box_sizes / box_styles</td><td>set only when <code>item_type = 'gift_box'</code></td></tr>
+  <tr><td>personalization_option_id</td><td>FK &rarr; personalization_options</td><td>nullable</td></tr>
+  <tr><td>personalization_text / _photo</td><td>text / varchar</td><td>the customer's message or photo</td></tr>
+  <tr><td>recipient_name / gift_message / notes</td><td>text</td><td>part of the <em>identity</em> used when merging carts</td></tr>
+  <tr><td>quantity / unit_price</td><td>int / decimal</td><td>price frozen at the time it was added</td></tr>
+</table>
+<div class="box note">
+  <b>Design note</b>
+  A single table with a type discriminator avoids a many-to-many join table and keeps
+  <code>Cart::current()-&gt;items</code> a single eager-loadable relation. Gift-box contents live in
+  <code>cart_item_contents</code>, which is only populated for box items.
+</div>
+
+<h3>orders &amp; order_items</h3>
+<table class="data">
+  <tr><th>Column</th><th>Type</th><th>Notes</th></tr>
+  <tr><td>order_number</td><td>varchar(30), unique</td><td>human-readable, e.g. <code>CFY-260930-W4O5P</code></td></tr>
+  <tr><td>user_id</td><td>FK &rarr; users</td><td>who placed it</td></tr>
+  <tr><td>subtotal / discount / shipping_fee / total</td><td>decimal(12,2)</td><td><code>discount</code> reserved for coupons</td></tr>
+  <tr><td><strong>status</strong></td><td>ENUM 6 values</td><td>pending, crafting, packed, shipped, delivered, cancelled</td></tr>
+  <tr><td>payment_method</td><td>varchar</td><td>cod | esewa | khalti</td></tr>
+  <tr><td><strong>payment_status</strong></td><td>ENUM('unpaid','paid','refunded')</td><td>separate from order status &mdash; a delivered COD order is still <code>unpaid</code> until collected</td></tr>
+  <tr><td>shipping_address</td><td>JSON</td><td><strong>snapshot</strong> taken at checkout so later address edits cannot rewrite history</td></tr>
+  <tr><td>order_items.configuration</td><td>JSON</td><td>full gift-box recipe: size, style, personalization, and contents with <strong>product_id</strong> &mdash; required to restore stock correctly on cancellation</td></tr>
+</table>
+
+<h3>Configuration Tables</h3>
+<table class="data">
+  <tr><th>Table</th><th>Key columns</th><th>Purpose</th></tr>
+  <tr><td>box_sizes</td><td>label, base_price, capacity, dimensions, sort_order, is_active</td><td>4 sizes; drives both price and the capacity limit</td></tr>
+  <tr><td>box_styles</td><td>material, price_adjustment, image</td><td>5 wrappings; a flat surcharge on the box</td></tr>
+  <tr><td>personalization_options</td><td>ENUM type, price, max_length</td><td>5 options &mdash; message card, engraving, photo insert, date, gift wrap</td></tr>
+  <tr><td>artisans</td><td>shop_name, location, years_experience, is_verified</td><td>maker profiles; slug auto-generated with collision handling</td></tr>
+  <tr><td>order_status_histories</td><td>from_status, to_status, note, changed_by</td><td>immutable audit trail</td></tr>
+</table>
+
+<!-- ================= 6 ================= -->
+<div class="page-break"></div>
+<h1 class="sec" id="s6"><span class="sec-num">6.</span> Architecture &amp; Folder Structure</h1>
+
+<h2>6.1 Request Lifecycle</h2>
+<div class="flow">
+  <span>Browser</span><span class="arw">&rarr;</span><span>web middleware group</span><span class="arw">&rarr;</span><span>Route + auth/admin middleware</span><span class="arw">&rarr;</span><span>Form Request validation</span><span class="arw">&rarr;</span><span>Controller</span><span class="arw">&rarr;</span><span>Model / Service</span><span class="arw">&rarr;</span><span>Blade view</span><span class="arw">&rarr;</span><span>Response</span>
+</div>
+<p>
+Controllers stay thin. Business rules that are reused live in services
+(<code>GiftBoxService</code>); validation lives in dedicated Form Request classes; cross-cutting
+concerns like merging the guest cart live in event listeners.
+</p>
+
+<h2>6.2 Folder Structure</h2>
+<pre><span class="k">app/</span>
+├── Http/
+│   ├── Controllers/
+  │   │   ├── <span class="s">Admin/</span>            <span class="c">9 controllers &mdash; 6 resource CRUD + orders + dashboard + base</span>
+  │   │   ├── <span class="s">Auth/</span>              <span class="c">9 controllers &mdash; register, login, verify, password reset</span>
+│   │   ├── HomeController.php
+│   │   ├── ShopController.php
+│   │   ├── GiftBoxController.php
+│   │   ├── CartController.php
+│   │   ├── CheckoutController.php
+│   │   ├── OrderController.php
+│   │   ├── ArtisanController.php
+│   │   ├── AddressController.php
+│   │   └── ProfileController.php
+  │   ├── Requests/          <span class="c">14 Form Requests &mdash; all input validation</span>
+│   └── Middleware/
+│       └── AdminMiddleware.php
+├── Listeners/
+│   └── MergeGuestCart.php  <span class="c">fires on Login</span>
+├── Services/
+│   └── GiftBoxService.php  <span class="c">pricing + capacity engine</span>
+└── Models/                <span class="c">14 Eloquent models</span>
+
+<span class="k">database/</span>
+├── migrations/  <span class="c">17 files</span>
+├── factories/   <span class="c">8 model factories</span>
+└── seeders/     <span class="c">9 seeders</span>
+
+<span class="k">resources/</span>
+├── views/       <span class="c">70 Blade files &mdash; layouts, components, shop, cart,</span>
+│                <span class="c">checkout, orders, admin, giftbox, profile</span>
+├── css/app.css  <span class="c">137 lines &mdash; custom design system</span>
+└── js/app.js    <span class="c">7 lines</span>
+
+<span class="k">routes/</span>
+└── web.php      <span class="c">87 routes in 3 access groups</span>
+
+<span class="k">tests/</span>
+├── Feature/     <span class="c">builder, cart, checkout, admin, auth, profile</span>
+├── Unit/
+└── Support/StoreFixtures.php</pre>
+
+<h2>6.3 Key Design Patterns Used</h2>
+<table class="data">
+  <tr><th style="width:26%">Pattern</th><th>Where</th></tr>
+  <tr><td>Service layer</td><td><code>GiftBoxService</code> &mdash; pricing, capacity and persistence logic reused by the builder page, the POST handler and the tests</td></tr>
+  <tr><td>Form Request</td><td>6 classes centralise validation and authorisation for every write endpoint</td></tr>
+  <tr><td>Repository-style accessor</td><td><code>Cart::current()</code> returns the right cart (guest or user) from one call site</td></tr>
+  <tr><td>Observer / boot hook</td><td>Auto-slug generation on Artisan, Category, Product, BoxSize, BoxStyle, PersonalizationOption</td></tr>
+  <tr><td>Accessors</td><td><code>Product::current_price</code>, <code>Cart::subtotal/shipping_fee/total</code>, <code>CartItem::display_name/line_total/configuration</code></td></tr>
+  <tr><td>Query scopes</td><td><code>Category::active()/ordered()</code>, <code>Product::active()/inStock()</code>, <code>BoxSize::active()</code></td></tr>
+  <tr><td>Event listener</td><td><code>MergeGuestCart</code> bound to the <code>Login</code> event</td></tr>
+  <tr><td>Blade components</td><td>Reusable <code>&lt;x-shop.*&gt;</code>, <code>&lt;x-input-*&gt;</code>, <code>&lt;x-primary-button&gt;</code></td></tr>
+</table>
+
+<!-- ================= 7 ================= -->
+<div class="page-break"></div>
+<h1 class="sec" id="s7"><span class="sec-num">7.</span> Core Modules</h1>
+
+<h2>7.1 Catalogue &amp; Shop</h2>
+<p>
+The shop supports full-text-ish search across name and description, category filtering, price
+filtering, an in-stock toggle, and four sort orders (newest, price ascending, price descending,
+name). The query is built with the query builder and constrained to <code>is_active = 1</code> and
+non-trashed rows, so soft-deleted or hidden products can never leak into results.
+</p>
+<p>
+Related products are shown on the product detail page, chosen from the same category and limited
+to four. Each product displays its craft lead time, stock level, and artisan attribution.
+</p>
+
+<h2>7.2 Artisan Profiles</h2>
+<p>
+Six makers are profiled with shop name, location, years of experience, biography and a
+verification badge. A product can be attributed to an artisan, letting the shop tell the story of
+who made something. Only verified artisans display the badge; the admin can toggle verification
+with a single action.
+</p>
+
+<h2>7.3 Authentication</h2>
+<p>
+Laravel's authentication scaffolding was kept and then restyled to match the theme, covering
+registration, login, logout, email verification, password reset and password confirmation. The
+<code>role</code> column on <code>users</code> separates customers from administrators, and a
+custom <code>admin</code> middleware alias protects every route in the admin group.
+</p>
+
+<!-- ================= 8 ================= -->
+<h1 class="sec" id="s8"><span class="sec-num">8.</span> The Gift-Box Builder <span style="font-size:12pt;color:#9a9086">(Main Feature)</span></h1>
+
+<p>
+This is the defining feature of the project and the part most likely to be questioned in a viva.
+The customer chooses four things &mdash; a <strong>box size</strong>, a <strong>wrapping style</strong>,
+a set of <strong>contents</strong>, and optionally a <strong>personalization</strong> &mdash; and
+sees the price update live. The interaction is deliberately forgiving: an over-filled box is
+flagged but still allowed while designing, and is only rejected on submit.
+</p>
+
+<h2>8.1 The Pricing Formula</h2>
+<pre><span class="c">// All of this runs on the server in GiftBoxService::build()</span>
+<span class="k">extras_total</span>  = box_size.base_price
+                 + box_style.price_adjustment
+                 + personalization_option.price
+
+contents_total = Σ ( product.current_price × quantity )   <span class="c">// quantity clamped to stock</span>
+
+<span class="k">unit_price</span>    = extras_total + contents_total   <span class="c">// price of ONE box</span>
+<span class="k">item_count</span>    = Σ quantity
+<span class="k">capacity</span>      = box_size.capacity
+<span class="k">overflow</span>      = max( 0, item_count − capacity )
+<span class="k">fits</span>           = item_count ≤ capacity</pre>
+<div class="box key">
+  <b>Worked example</b>
+  Classic box (Rs 750, capacity 5) + Rustic Kraft (Rs 0) + Handwritten Message Card (Rs 50) with
+  2× Rose &amp; Vanilla Soy Candle (Rs 1,350) and 1× Beeswax Tapers (Rs 720):<br>
+  extras = 750 + 0 + 50 = <strong>Rs 800</strong> &nbsp;|&nbsp;
+  contents = (2 × 1,350) + 720 = <strong>Rs 3,420</strong> &nbsp;|&nbsp;
+  unit price = <strong>Rs 4,220</strong> &nbsp;|&nbsp;
+  item count 3 of capacity 5 &rarr; fits.
+</div>
+
+<h2>8.2 Why the Server Must Own the Price</h2>
+<p>
+Because the builder is a single-page Alpine component, all of its state &mdash; including the
+running total &mdash; exists in the browser and can be edited through the browser's developer
+tools. The design therefore splits responsibilities:
+</p>
+<table class="data">
+  <tr><th style="width:44%">Runs in the browser (for feedback)</th><th>Runs on the server (for truth)</th></tr>
+  <tr><td>Live total as the customer clicks</td><td>Recomputes the entire summary from the database</td></tr>
+  <tr><td>Capacity warning when over-filled</td><td>Validates capacity on submit</td></tr>
+  <tr><td>Character counter on the message</td><td>Validates length against <code>max_length</code></td></tr>
+  <tr><td>Stock hints in the picker</td><td>Clamps quantity to live stock</td></tr>
+  <tr><td>Product filtering by category</td><td>Excludes inactive and soft-deleted products</td></tr>
+  <tr><td>Displays a total &mdash; never submits one</td><td>Reads <strong>no price from the request</strong></td></tr>
+</table>
+<p>
+The POST handler calls the same <code>build()</code> method the GET page uses and writes the
+resulting price into the cart. There is no code path by which a client-supplied number reaches the
+database. A dedicated test asserts this directly.
+</p>
+
+<h2>8.3 Form Handling Detail</h2>
+<p>
+Because each selected product has its own quantity, the form submits a dynamic
+<code>contents[product_id] = quantity</code> map rather than a flat array. This required explicit
+work in the Blade template &mdash; an early version posted only the visible product, silently
+losing the rest of the box. The fields are emitted with
+<code>x-for</code> so Alpine keeps them in sync with the selection.
+</p>
+<p>
+Submitted fields: <code>box_size_id</code>, <code>box_style_id</code>, <code>quantity</code>,
+<code>personalization_id</code>, <code>personalization_text</code>, <code>recipient_name</code>,
+<code>gift_message</code>, <code>notes</code>, and <code>contents[id]</code>.
+</p>
+
+<h2>8.4 Cart Representation of a Box</h2>
+<p>
+Adding a box creates one <code>cart_items</code> row with <code>item_type = 'gift_box'</code> and
+one <code>cart_item_contents</code> row per contained product. The box's
+<code>unit_price</code> stores the computed unit price, so cart totals, the cart page, the
+checkout summary and the order all read the same number without recomputing.
+</p>
+
+<!-- ================= 9 ================= -->
+<div class="page-break"></div>
+<h1 class="sec" id="s9"><span class="sec-num">9.</span> Cart, Checkout &amp; Order Management</h1>
+
+<h2>9.1 Guest Cart &amp; Login Merge</h2>
+<p>
+Anyone can shop without an account. A guest cart is keyed to the session; on login, the
+<code>MergeGuestCart</code> listener moves every line into the customer's own cart and removes the
+guest cart.
+</p>
+<p>
+The merge rule is the interesting part. Two gift boxes merge only if they are <em>identical</em>:
+same size, same style, same personalization option, same text, same recipient, same message, same
+notes. Two boxes that differ only by the gift message stay separate, because they are genuinely
+different products. Plain products merge by summing quantities, capped at available stock.
+</p>
+<div class="box warn">
+  <b>A subtle bug worth knowing about</b>
+  The merge originally located the guest cart by session ID. Laravel regenerates the session ID on
+  login, so the lookup found nothing and the guest cart was silently lost. The fix was to
+  <em>remember the cart ID inside the session</em> (session data survives ID regeneration) rather
+  than deriving it from the ID. This is the kind of bug that never appears in a happy-path demo
+  and is easy to miss in testing, because a single-request test never regenerates anything.
+</div>
+
+<h2>9.2 Cart Ownership Enforcement</h2>
+<p>
+Cart lines are addressed by ID in the URL, so ownership must be checked. Each mutating action
+compares the item's <code>cart_id</code> against <code>Cart::current()-&gt;id</code> and aborts
+with 404 if they differ. The Form Request allows guests to submit, and the controller enforces
+ownership &mdash; separating &ldquo;may I act?&rdquo; from &ldquo;on whose data?&rdquo;.
+</p>
+
+<h2>9.3 Checkout</h2>
+<p>
+Checkout requires authentication and a non-empty cart. The customer picks one of their saved
+addresses, chooses a payment method, and may leave a note. The address is re-fetched scoped to
+the user, so passing another customer's address ID returns a 404 rather than leaking it.
+</p>
+<table class="data">
+  <tr><th>Method</th><th>Payment status on placement</th><th>Transaction ID</th></tr>
+  <tr><td>Cash on Delivery (cod)</td><td><code>unpaid</code> &mdash; collected on delivery</td><td>none</td></tr>
+  <tr><td>eSewa</td><td><code>paid</code></td><td><code>ESEWA-XXXXXXXX</code></td></tr>
+  <tr><td>Khalti</td><td><code>paid</code></td><td><code>KHALTI-XXXXXXXX</code></td></tr>
+</table>
+<p>
+Wallet payments are marked paid at checkout. COD orders stay <code>unpaid</code> until delivered,
+which is why payment status is modelled separately from order status.
+</p>
+
+<h2>9.4 The Order Pipeline</h2>
+<div class="flow">
+  <span>pending</span><span class="arw">&rarr;</span><span>crafting</span><span class="arw">&rarr;</span><span>packed</span><span class="arw">&rarr;</span><span>shipped</span><span class="arw">&rarr;</span><span>delivered</span>
+  <span class="arw">&nbsp;|&nbsp;</span><span>cancelled (from pending only)</span>
+</div>
+<p>
+Each state carries a customer-facing label and a colour, defined in <code>config/crafted.php</code>
+rather than hard-coded in views. Transitions are validated, so an illegal jump is rejected. Every
+transition writes an <code>order_status_histories</code> row recording the previous status, the new
+status, a human note, and which user made the change &mdash; giving both the shop and the customer
+a complete, honest timeline.
+</p>
+
+<h2>9.5 Order Snapshot &amp; Stock</h2>
+<p>
+Order items store the name, image, unit price and line total captured at purchase time, so
+renaming a product or changing its price later never rewrites past orders. The delivery address is
+JSON-snapshotted for the same reason. Stock is decremented for the product or, for a box, for
+every contained product; on cancellation all of it is restored.
+</p>
+
+<!-- ================= 10 ================= -->
+<div class="page-break"></div>
+<h1 class="sec" id="s10"><span class="sec-num">10.</span> Admin Panel</h1>
+<p>
+All admin functionality lives under <code>/admin</code> behind <code>auth</code> and
+<code>admin</code> middleware. Nine controllers provide complete management, and the shared
+<code>AdminController</code> base class centralises the flash-message redirect pattern used by
+every action.
+</p>
+
+<h2>10.1 Managed Resources</h2>
+<table class="data">
+  <tr><th>Resource</th><th>Capabilities</th></tr>
+  <tr><td><strong>Products</strong></td><td>Full CRUD, soft delete, <strong>restore from trash</strong>, feature on home page, show/hide toggle, image, SKU, stock, sale price validation</td></tr>
+  <tr><td><strong>Categories</strong></td><td>Full CRUD, image, sort order, show/hide toggle, auto-slug</td></tr>
+  <tr><td><strong>Box Sizes</strong></td><td>Full CRUD, label, base price, capacity, dimensions, sort order, show/hide toggle, <strong>delete blocked once used by a customer</strong></td></tr>
+  <tr><td><strong>Box Styles</strong></td><td>Full CRUD, material, price adjustment, image, show/hide toggle</td></tr>
+  <tr><td><strong>Personalization Options</strong></td><td>Full CRUD, type, price, max length, show/hide toggle</td></tr>
+  <tr><td><strong>Artisans</strong></td><td>Full CRUD, <strong>verify / unverify</strong>, photo, experience, auto-slug with collision handling</td></tr>
+  <tr><td><strong>Orders</strong></td><td>Filterable list, detail view, <strong>advance status</strong>, cancel with automatic stock restoration, full timeline</td></tr>
+  <tr><td><strong>Dashboard</strong></td><td>Revenue, order counts by status, low-stock warnings, recent orders, top products</td></tr>
+  <tr><td><strong>Addresses</strong></td><td>Customer-managed; default address can be set</td></tr>
+</table>
+
+<h2>10.2 Data-Integrity Protections</h2>
+<ul>
+  <li><strong>Referential guards.</strong> A box size or style already used in a customer's cart
+      or order cannot be deleted &mdash; the controller returns a helpful error instead of
+      creating orphaned data.</li>
+  <li><strong>Price validation.</strong> A sale price must be lower than the base price; the admin
+      form and the Form Request both enforce it.</li>
+  <li><strong>Soft deletes.</strong> Products are never hard-deleted from the UI, so an accidental
+      removal is recoverable.</li>
+  <li><strong>Legal transitions only.</strong> The status dropdown only offers reachable next
+      states.</li>
+</ul>
+
+<!-- ================= 11 ================= -->
+<h1 class="sec" id="s11"><span class="sec-num">11.</span> User Interface &amp; Design System</h1>
+
+<h2>11.1 Visual Identity</h2>
+<p>
+The interface was designed to communicate &ldquo;handmade in Nepal&rdquo; rather than
+&ldquo;generic template&rdquo;. A warm paper-like palette replaces the usual greys, and a serif
+display face is used for headings to echo hand-lettered signage.
+</p>
+<table class="data">
+  <tr><th style="width:22%">Token</th><th style="width:20%">Colour</th><th>Applied to</th></tr>
+  <tr><td><code>cream</code></td><td>Warm off-white</td><td>Page background</td></tr>
+  <tr><td><code>parchment</code></td><td>Pale beige</td><td>Card interiors, image placeholders</td></tr>
+  <tr><td><code>bark</code></td><td>Deep warm brown</td><td>Body text, borders, muted labels</td></tr>
+  <tr><td><code>clay</code></td><td>Terracotta</td><td>Primary actions, accents, links</td></tr>
+  <tr><td><code>leaf</code></td><td>Muted green</td><td>Success states, confirmed states</td></tr>
+</table>
+
+<h2>11.2 Component Library</h2>
+<p>
+Rather than repeating utility strings across 70 templates, a small component layer was built into
+<code>resources/css/app.css</code> using Tailwind's <code>@layer components</code>. These classes
+(<code>.btn</code>, <code>.card</code>, <code>.label</code>, <code>.input</code>, <code>.chip</code>,
+<code>.eyebrow</code>, <code>.section-title</code>, <code>.link</code>, <code>.hint</code>,
+<code>.error</code>) give every button, form field and card in the application a consistent,
+handmade look from a single definition.
+</p>
+<p>
+Blade components cover the structural pieces: <code>&lt;x-shop.navbar&gt;</code>,
+<code>&lt;x-shop.flash&gt;</code>, <code>&lt;x-shop.footer&gt;</code>,
+<code>&lt;x-product-card&gt;</code>, <code>&lt;x-empty-state&gt;</code>, plus the form primitives
+(<code>&lt;x-text-input&gt;</code>, <code>&lt;x-input-label&gt;</code>,
+<code>&lt;x-input-error&gt;</code>, and the button set).
+</p>
+
+<h2>11.3 Layout Structure</h2>
+<p>
+Three layouts cover every page: <code>layouts/app.blade.php</code> (public storefront &mdash; navbar,
+flash messages, footer), <code>layouts/admin.blade.php</code> (sidebar with Alpine mobile drawer),
+and <code>layouts/guest.blade.php</code> (focused single-card layout for auth and password flows).
+All three were restyled from the default scaffolding into the project theme, including the six
+authentication pages and the three profile forms, so no stock Laravel UI remains visible.
+</p>
+
+<!-- ================= 12 ================= -->
+<div class="page-break"></div>
+<h1 class="sec" id="s12"><span class="sec-num">12.</span> Security Implementation</h1>
+<table class="data">
+  <tr><th style="width:26%">Concern</th><th>Measure</th></tr>
+  <tr><td><strong>SQL Injection</strong></td><td>All queries use the Eloquent query builder or parameterised PDO; no string-concatenated SQL anywhere</td></tr>
+  <tr><td><strong>XSS</strong></td><td>Blade <code>{{ }}</code> escapes output by default; raw HTML is never used for user data</td></tr>
+  <tr><td><strong>CSRF</strong></td><td>Every POST/PATCH/DELETE carries a <code>@csrf</code> token, verified by the <code>web</code> middleware group</td></tr>
+  <tr><td><strong>Password storage</strong></td><td>bcrypt hashing via Laravel's default <code>Hash</code> facade; never stored or logged in plain text</td></tr>
+  <tr><td><strong>Privilege escalation</strong></td><td>Registration always creates role <code>customer</code>; admin access requires the <code>admin</code> middleware. A test proves a customer cannot reach <code>/admin</code></td></tr>
+  <tr><td><strong>Insecure direct object reference</strong></td><td>Order detail, cancellation, and every cart line check ownership before acting; a stranger gets 403 / 404, never the data</td></tr>
+  <tr><td><strong>Mass assignment</strong></td><td>Every model declares an explicit <code>$fillable</code> whitelist</td></tr>
+  <tr><td><strong>Price tampering</strong></td><td>No price is ever read from client input; the server recomputes every total</td></tr>
+  <tr><td><strong>Race conditions</strong></td><td>Order creation runs in a database transaction with stock re-checked inside it</td></tr>
+  <tr><td><strong>Input validation</strong></td><td>6 Form Request classes with custom messages, including cross-field rules such as sale price &lt; base price</td></tr>
+  <tr><td><strong>Brute force</strong></td><td>Login and email verification are rate-limited (<code>throttle:6,1</code>)</td></tr>
+</table>
+
+<!-- ================= 13 ================= -->
+<div class="page-break"></div>
+<h1 class="sec" id="s13"><span class="sec-num">13.</span> Routing Reference</h1>
+<p>87 routes are registered, deliberately grouped by access level so the security boundary is visible in one place.</p>
+
+<h3>Public (no authentication)</h3>
+<table class="data">
+  <tr><th style="width:14%">Method</th><th style="width:40%">URI</th><th>Name / Action</th></tr>
+  <tr><td>GET</td><td>/</td><td><code>home</code> &mdash; HomeController@index</td></tr>
+  <tr><td>GET</td><td>/shop</td><td><code>shop.index</code> &mdash; search, filter, sort</td></tr>
+  <tr><td>GET</td><td>/products/{product}</td><td><code>shop.show</code> &mdash; product detail (slug binding)</td></tr>
+  <tr><td>GET</td><td>/artisans</td><td><code>artisans.index</code></td></tr>
+  <tr><td>GET</td><td>/artisans/{artisan}</td><td><code>artisans.show</code> (slug binding)</td></tr>
+  <tr><td>GET/POST</td><td>/gift-box-builder</td><td><code>giftbox.create</code> / <code>giftbox.store</code> &mdash; the builder</td></tr>
+  <tr><td>GET</td><td>/cart</td><td><code>cart.index</code></td></tr>
+  <tr><td>POST</td><td>/cart/products/{product}</td><td><code>cart.store</code></td></tr>
+  <tr><td>PATCH</td><td>/cart/items/{item}</td><td><code>cart.update</code></td></tr>
+  <tr><td>DELETE</td><td>/cart/items/{item}</td><td><code>cart.destroy</code></td></tr>
+  <tr><td>DELETE</td><td>/cart</td><td><code>cart.clear</code></td></tr>
+  <tr><td>GET/POST</td><td>/login, /register, /logout</td><td>Breeze auth</td></tr>
+  <tr><td>GET/POST</td><td>/forgot-password, /reset-password/{token}</td><td>Password reset</td></tr>
+</table>
+
+<h3>Authenticated customers</h3>
+<table class="data">
+  <tr><th style="width:14%">Method</th><th style="width:40%">URI</th><th>Name / Action</th></tr>
+  <tr><td>GET</td><td>/dashboard</td><td><code>dashboard</code> &mdash; redirects by role</td></tr>
+  <tr><td>GET/POST</td><td>/checkout</td><td><code>checkout.create</code> / <code>checkout.store</code></td></tr>
+  <tr><td>GET</td><td>/my-orders</td><td><code>orders.index</code></td></tr>
+  <tr><td>GET</td><td>/my-orders/{order}</td><td><code>orders.show</code> &mdash; ownership checked</td></tr>
+  <tr><td>POST</td><td>/my-orders/{order}/cancel</td><td><code>orders.cancel</code> &mdash; pending only</td></tr>
+  <tr><td>GET/PATCH/DELETE</td><td>/profile</td><td>View, update, delete account</td></tr>
+  <tr><td>POST</td><td>/addresses</td><td><code>addresses.store</code></td></tr>
+  <tr><td>DELETE</td><td>/addresses/{address}</td><td><code>addresses.destroy</code></td></tr>
+  <tr><td>POST</td><td>/addresses/{address}/default</td><td><code>addresses.default</code></td></tr>
+  <tr><td>GET/POST</td><td>/verify-email, /confirm-password</td><td>Verification &amp; confirmation</td></tr>
+</table>
+
+<h3>Administrators only <code>auth</code> + <code>admin</code></h3>
+<table class="data">
+  <tr><th style="width:14%">Method</th><th style="width:40%">URI</th><th>Name</th></tr>
+  <tr><td>GET</td><td>/admin</td><td><code>admin.dashboard</code></td></tr>
+  <tr><td>GET/POST</td><td>/admin/products</td><td><code>admin.products.index</code> / <code>.store</code></td></tr>
+  <tr><td>GET/PUT/DELETE</td><td>/admin/products/{product}</td><td><code>.update</code> / <code>.destroy</code> (soft delete)</td></tr>
+  <tr><td>GET</td><td>/admin/products/create, /{product}/edit</td><td><code>.create</code> / <code>.edit</code></td></tr>
+  <tr><td>POST</td><td>/admin/products/{product}/toggle, /feature</td><td>Visibility &amp; featured flag</td></tr>
+  <tr><td>POST</td><td>/admin/products/restore/{id}</td><td>Restore from trash</td></tr>
+  <tr><td>resource</td><td>/admin/categories, /box-sizes, /box-styles, /personalizations, /artisans</td><td>Full CRUD + toggle actions</td></tr>
+  <tr><td>POST</td><td>/admin/artisans/{artisan}/verify</td><td>Verification toggle</td></tr>
+  <tr><td>GET</td><td>/admin/orders, /admin/orders/{order}</td><td>List &amp; detail</td></tr>
+  <tr><td>PATCH</td><td>/admin/orders/{order}/status</td><td>Advance order status</td></tr>
+</table>
+
+<!-- ================= 14 ================= -->
+<div class="page-break"></div>
+<h1 class="sec" id="s14"><span class="sec-num">14.</span> Seed Data</h1>
+<p>
+The database ships with realistic, hand-authored demo data so the application is immediately
+presentable. Seeding is idempotent and driven by 8 model factories and 9 seeders.
+</p>
+
+<div class="stat-row">
+  <div class="stat"><div class="n">26</div><div class="l">Products</div></div>
+  <div class="stat"><div class="n">9</div><div class="l">Categories</div></div>
+  <div class="stat"><div class="n">6</div><div class="l">Artisans</div></div>
+  <div class="stat"><div class="n">4</div><div class="l">Box Sizes</div></div>
+  <div class="stat"><div class="n">5</div><div class="l">Box Styles</div></div>
+  <div class="stat"><div class="n">5</div><div class="l">Personalizations</div></div>
+  <div class="stat"><div class="n">8</div><div class="l">Orders</div></div>
+  <div class="stat"><div class="n">19</div><div class="l">Order Items</div></div>
+</div>
+
+<h2>14.1 Accounts</h2>
+<table class="data">
+  <tr><th style="width:34%">Email</th><th style="width:20%">Role</th><th>Name</th></tr>
+  <tr><td><code>admin@craftedforyou.test</code></td><td><strong>admin</strong></td><td>Store Admin</td></tr>
+  <tr><td><code>aarav@example.com</code></td><td>customer</td><td>Aarav Karki</td></tr>
+  <tr><td><code>samiksha@example.com</code></td><td>customer</td><td>Samiksha Adhikari</td></tr>
+  <tr><td><code>nishchal@example.com</code></td><td>customer</td><td>Nischal Basnet</td></tr>
+  <tr><td><code>pratiksha@example.com</code></td><td>customer</td><td>Pratiksha Rai</td></tr>
+  <tr><td><code>bipul@example.com</code></td><td>customer</td><td>Bipul Tamang</td></tr>
+</table>
+<div class="box warn"><b>Demo password for every account: <code>password</code></b></div>
+<div class="box note">
+  <b>Note on the current development database</b>
+  The six accounts above are the ones the seeder creates. The working copy of the database used
+  during development also retains one extra account created by hand while testing registration
+  (<code>sagar123@gmail.com</code>), so <code>SELECT COUNT(*) FROM users</code> returns 7 rather
+  than 6. Running <code>php artisan migrate:fresh --seed</code> resets the database to exactly the
+  seeded state documented here.
+</div>
+
+<h2>14.2 Catalogue</h2>
+<p>
+26 products spread across 9 categories, priced Rs 380 &ndash; Rs 3,200, with 624 units of stock
+(worth approximately Rs 515,190). 8 products are featured on the home page. Every product has a
+SKU in the format <code>CFY-XXX-NNNN</code>, a lead time, and a hand-drawn SVG image.
+</p>
+<table class="data">
+  <tr><th>Category</th><th style="width:14%">Products</th><th>Category</th><th style="width:14%">Products</th></tr>
+  <tr><td>Scented Candles</td><td class="num">3</td><td>Jewelry &amp; Beads</td><td class="num">2</td></tr>
+  <tr><td>Clay &amp; Pottery</td><td class="num">3</td><td>Paper &amp; Stationery</td><td class="num">3</td></tr>
+  <tr><td>Textiles &amp; Fabric</td><td class="num">3</td><td>Home Decor</td><td class="num">3</td></tr>
+  <tr><td>Wooden Crafts</td><td class="num">3</td><td>Natural Wellness</td><td class="num">3</td></tr>
+  <tr><td>Tea &amp; Pantry</td><td class="num">3</td><td colspan="2"></td></tr>
+</table>
+
+<h3>Box Sizes &mdash; price and capacity</h3>
+<table class="data">
+  <tr><th>Size</th><th style="width:14%">Base Price</th><th style="width:12%">Capacity</th><th style="width:20%">Dimensions</th><th>Use</th></tr>
+  <tr><td>Petite</td><td class="num">Rs 450</td><td class="num">3</td><td>20 × 15 × 10 cm</td><td>Small gift, 3 items</td></tr>
+  <tr><td>Classic</td><td class="num">Rs 750</td><td class="num">5</td><td>28 × 20 × 12 cm</td><td>Most popular</td></tr>
+  <tr><td>Generous</td><td class="num">Rs 1,100</td><td class="num">8</td><td>35 × 25 × 14 cm</td><td>Larger hamper</td></tr>
+  <tr><td>Grand</td><td class="num">Rs 1,650</td><td class="num">12</td><td>42 × 30 × 16 cm</td><td>Corporate / bulk</td></tr>
+</table>
+
+<h3>Box Styles &mdash; wrapping surcharge</h3>
+<table class="data">
+  <tr><th>Style</th><th style="width:16%">Surcharge</th><th>Material</th></tr>
+  <tr><td>Rustic Kraft</td><td class="num">Rs 0</td><td>Recycled kraft board</td></tr>
+  <tr><td>Minimal White</td><td class="num">Rs 100</td><td>Smooth white card</td></tr>
+  <tr><td>Vintage Linen</td><td class="num">Rs 200</td><td>Linen-textured wrap</td></tr>
+  <tr><td>Festive Red</td><td class="num">Rs 250</td><td>Red foil card, gold trim</td></tr>
+  <tr><td>Luxury Rigid</td><td class="num">Rs 350</td><td>Rigid greyboard, magnetic lid</td></tr>
+</table>
+
+<h3>Personalization Options</h3>
+<table class="data">
+  <tr><th>Option</th><th style="width:14%">Type</th><th style="width:14%">Price</th><th style="width:16%">Max Length</th></tr>
+  <tr><td>Handwritten Message Card</td><td>message</td><td class="num">Rs 50</td><td>200</td></tr>
+  <tr><td>Name Engraving</td><td>name</td><td class="num">Rs 150</td><td>24</td></tr>
+  <tr><td>Photo Insert</td><td>photo</td><td class="num">Rs 120</td><td>&mdash;</td></tr>
+  <tr><td>Important Date</td><td>date</td><td class="num">Rs 80</td><td>40</td></tr>
+  <tr><td>Gift Wrap Upgrade</td><td>message</td><td class="num">Rs 180</td><td>&mdash;</td></tr>
+</table>
+
+<h2>14.3 Sample Orders</h2>
+<p>
+Eight orders spread across every status so the admin dashboard and the customer's order history
+both demonstrate the full pipeline immediately.
+</p>
+<table class="data">
+  <tr><th>Order Number</th><th>Customer</th><th style="width:13%">Status</th><th style="width:16%">Payment</th><th style="width:14%">Total</th></tr>
+  <tr><td>CFY-260930-W4O5P</td><td>Aarav Karki</td><td>delivered</td><td>esewa / paid</td><td class="num">Rs 5,200</td></tr>
+  <tr><td>CFY-260930-VOYRS</td><td>Samiksha Adhikari</td><td>delivered</td><td>cod / paid</td><td class="num">Rs 7,890</td></tr>
+  <tr><td>CFY-260930-B5DKB</td><td>Nischal Basnet</td><td>shipped</td><td>khalti / paid</td><td class="num">Rs 12,270</td></tr>
+  <tr><td>CFY-260930-5AVXB</td><td>Pratiksha Rai</td><td>packed</td><td>cod / unpaid</td><td class="num">Rs 4,950</td></tr>
+  <tr><td>CFY-260930-TU4R5</td><td>Bipul Tamang</td><td>crafting</td><td>esewa / paid</td><td class="num">Rs 5,710</td></tr>
+  <tr><td>CFY-260930-OK61R</td><td>Aarav Karki</td><td>pending</td><td>cod / unpaid</td><td class="num">Rs 3,490</td></tr>
+  <tr><td>CFY-260930-3OGLS</td><td>Samiksha Adhikari</td><td>pending</td><td>khalti / unpaid</td><td class="num">Rs 6,390</td></tr>
+  <tr><td>CFY-260930-DQAOQ</td><td>Nischal Basnet</td><td>cancelled</td><td>cod / unpaid</td><td class="num">Rs 1,800</td></tr>
+</table>
+
+<!-- ================= 15 ================= -->
+<div class="page-break"></div>
+<h1 class="sec" id="s15"><span class="sec-num">15.</span> Testing</h1>
+
+<div class="stat-row">
+  <div class="stat"><div class="n">63</div><div class="l">Tests Passing</div></div>
+  <div class="stat"><div class="n">225</div><div class="l">Assertions</div></div>
+  <div class="stat"><div class="n">13</div><div class="l">Test Files</div></div>
+  <div class="stat"><div class="n">1,022</div><div class="l">Lines of Test Code</div></div>
+</div>
+
+<h2>15.1 Strategy</h2>
+<p>
+Tests are written with Pest, which reads close to plain English. Every test runs against an
+<strong>in-memory SQLite</strong> database so the suite is fast, isolated, and cannot touch
+development data. Shared setup lives in <code>tests/Support/StoreFixtures.php</code>, which exposes
+small factory helpers (<code>makeProduct()</code>, <code>makeBoxSize()</code>,
+<code>makeAdmin()</code>, <code>makeCustomer()</code>) so each test reads as a scenario rather than
+as setup code.
+</p>
+<pre>php artisan test                    <span class="c"># entire suite</span>
+php artisan test --testsuite=Feature
+php artisan test --filter="gift box"  <span class="c"># a subset</span></pre>
+
+<h2>15.2 Coverage by Area</h2>
+<table class="data">
+  <tr><th style="width:26%">Area</th><th style="width:12%">Tests</th><th>What is proven</th></tr>
+  <tr><td><strong>Gift-Box Builder</strong></td><td class="num">8</td><td>Page renders with options; personalised box reaches a guest cart with contents; over-capacity rejected; empty box rejected; inactive and soft-deleted products excluded; personalization length enforced; <strong>server never trusts posted prices</strong>; quantity clamped to stock</td></tr>
+  <tr><td><strong>Cart</strong></td><td class="num">10</td><td>Guest add; guest quantity update; zero quantity rejected; cross-session access denied; item removal and clear; free-shipping threshold; guest box merged into user cart on login; boxes differing by message stay separate; matching products sum quantities</td></tr>
+  <tr><td><strong>Checkout</strong></td><td class="num">9</td><td>Empty cart redirects; authentication required; foreign address rejected; cart becomes an order and empties; stock decremented; stock restored on cancellation; shipped orders cannot be cancelled; one customer cannot see another's order; wallet payment marks paid</td></tr>
+  <tr><td><strong>Admin</strong></td><td class="num">11</td><td>Non-admins blocked; all index pages render; all create/edit forms render; product created through the form; invalid sale price rejected; soft delete and restore; visibility and featured toggles; status advance records the actor; illegal status jump rejected; in-use box size protected; artisan verification</td></tr>
+  <tr><td><strong>Authentication</strong></td><td class="num">18</td><td>Login, invalid password, logout, registration, email verification, password confirmation, password reset, password update &mdash; across six dedicated auth test files</td></tr>
+  <tr><td><strong>Profile</strong></td><td class="num">5</td><td>Page renders, information updates, verification status is preserved, account deletion requires the correct password</td></tr>
+  <tr><td><strong>Skeleton</strong></td><td class="num">2</td><td>Default framework sanity checks retained in <code>Unit/ExampleTest</code> and <code>Feature/ExampleTest</code></td></tr>
+  <tr style="background:rgba(122,74,58,.06)"><td><strong>Total</strong></td><td class="num"><strong>63</strong></td><td><strong>225 assertions, all passing</strong></td></tr>
+</table>
+
+<h2>15.3 Beyond Automated Tests</h2>
+<p>
+An HTTP smoke test was also written that dispatches <strong>32 real requests through the HTTP
+kernel</strong> against the seeded database. It checks that every page returns the correct status
+code, and &mdash; importantly &mdash; runs <strong>13 content assertions</strong> that verify each
+page actually contains the expected data: that an admin edit form is pre-filled with the record's
+name, that a product page shows the product name, and that builder image URLs are absolute.
+</p>
+<div class="box key">
+  <b>Why this matters &mdash; a lesson worth presenting</b>
+  The first version of the smoke test checked only status codes, so it reported 33/33 green even
+  though the pages were wrong in ways a status code cannot see: the gift-box builder was emitting
+  <em>raw image filenames</em> instead of absolute asset URLs, and an unrecognised role was being
+  sent to the customer dashboard instead of the admin one. Adding content assertions caught both
+  immediately. <strong>A test that only checks status codes can pass while the page on screen is
+  still broken.</strong>
+</div>
+
+<!-- ================= 16 ================= -->
+<div class="page-break"></div>
+<h1 class="sec" id="s16"><span class="sec-num">16.</span> Bugs Found &amp; Resolved</h1>
+<p>
+Several genuine defects were discovered and fixed during development. They are documented here
+because being able to explain what went wrong is worth more in a presentation than claiming
+nothing ever broke.
+</p>
+
+<table class="data">
+  <tr><th style="width:24%">Bug</th><th style="width:30%">Impact</th><th>Resolution</th></tr>
+  <tr>
+    <td><strong>Guest cart lost on login</strong></td>
+    <td>Cart items silently disappeared when a guest registered or logged in</td>
+    <td>The merge listener located the guest cart by session ID, but Laravel regenerates the
+        session ID during login. Fixed by remembering the cart ID <em>inside</em> the session
+        (<code>Cart::GUEST_CART_SESSION_KEY</code>), since session data survives ID regeneration.
+        The key is cleared after a successful merge.</td>
+  </tr>
+  <tr>
+    <td><strong>Stock restored by product name</strong></td>
+    <td>Cancelling an order containing a gift box could restore stock from the wrong product when
+        two products shared a name</td>
+    <td>Product IDs are now stored in the order item's <code>configuration</code> JSON, and
+        restoration resolves by ID. A name lookup remains only as a fallback for historical data.</td>
+  </tr>
+  <tr>
+    <td><strong>Artisan creation crashed</strong></td>
+    <td>Adding an artisan in the admin panel failed with a database constraint error</td>
+    <td>The <code>Artisan</code> model had no slug auto-generation. Added a
+        <code>creating</code> hook with a <code>uniqueSlug()</code> helper that appends a numeric
+        suffix on collision.</td>
+  </tr>
+  <tr>
+    <td><strong>Broken builder images</strong></td>
+    <td>Every product and style thumbnail in the builder failed to load</td>
+    <td>Raw database paths were passed straight to <code>:src</code>. Wrapped them in
+        <code>asset()</code>, consistent with the rest of the application.</td>
+  </tr>
+  <tr>
+    <td><strong>Dashboard redirected wrongly</strong></td>
+    <td>Administrators landing on <code>/dashboard</code> were sent to their customer orders</td>
+    <td>The route checked a non-existent <code>is_admin</code> attribute; the application models
+        roles as <code>role</code> with an <code>isAdmin()</code> method.</td>
+  </tr>
+  <tr>
+    <td><strong>Flash component referenced a missing key</strong></td>
+    <td>An undefined array key warning on every page load</td>
+    <td>The component accessed an <code>info</code> message that the layout never sets. Rewritten
+        to read only <code>success</code> and <code>error</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>Redundant success banner on orders</strong></td>
+    <td>Duplicate confirmation message on the order detail page</td>
+    <td>Removed logic that relied on <code>wasRecentlyCreated</code>, which is unreliable when the
+        order is rendered by a redirect.</td>
+  </tr>
+  <tr>
+    <td><strong>Product form sent a false value</strong></td><td>Admin could unintentionally unset a
+        product's feature flag</td><td>Removed the stray hidden field.</td>
+  </tr>
+  <tr>
+    <td><strong>Personalization route binding failed</strong></td><td>Admin personalization pages
+        404'd</td><td>Corrected the parameter name with
+        <code>-&gt;parameters(['personalizations' =&gt; 'personalization_option'])</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>Artisan pages referenced non-existent fields</strong></td><td>Specialties, district
+        and province columns never existed</td><td>Views rewritten against the real schema:
+        <code>name</code>, <code>location</code>, <code>years_experience</code>.</td>
+  </tr>
+</table>
+
+<div class="box note">
+  <b>A methodological point worth raising</b>
+  Most of these bugs shared one characteristic: <strong>they returned HTTP 200 while doing nothing
+  useful.</strong> An empty model renders. A missing image silently fails. A redirected admin
+  still sees a valid page. Automated tests that assert only status codes pass straight through
+  them, which is why content-level assertions were added.
+</div>
+
+<!-- ================= 17 ================= -->
+<div class="page-break"></div>
+<h1 class="sec" id="s17"><span class="sec-num">17.</span> Installation &amp; Running</h1>
+
+<h2>17.1 Requirements</h2>
+<ul>
+  <li>PHP 8.2 or higher (with <code>ext-pdo_mysql</code>, <code>ext-mbstring</code>, <code>ext-dom</code>)</li>
+  <li>Composer 2.x</li>
+  <li>Node.js 18+ and npm</li>
+  <li>MySQL 8 / MariaDB 10.4+</li>
+</ul>
+
+<h2>17.2 Setup</h2>
+<pre><span class="c"># 1. install PHP dependencies</span>
+composer install
+
+<span class="c"># 2. environment</span>
+cp .env.example .env
+php artisan key:generate
+
+<span class="c"># 3. create the database, then set the credentials in .env</span>
+<span class="c">#    DB_DATABASE=craftedforyou</span>
+
+<span class="c"># 4. build the schema and load demo data</span>
+php artisan migrate --seed
+
+<span class="c"># 5. build frontend assets</span>
+npm install
+npm run build        <span class="c"># or: npm run dev</span>
+
+<span class="c"># 6. serve</span>
+php artisan serve    <span class="c"># http://localhost:8000</span></pre>
+
+<h2>17.3 Demo Accounts</h2>
+<table class="data">
+  <tr><th>Role</th><th>Email</th><th style="width:22%">Password</th></tr>
+  <tr><td>Administrator</td><td><code>admin@craftedforyou.test</code></td><td><code>password</code></td></tr>
+  <tr><td>Customer</td><td><code>aarav@example.com</code></td><td><code>password</code></td></tr>
+</table>
+
+<h2>17.4 Useful Commands</h2>
+<pre>php artisan migrate:fresh --seed   <span class="c"># reset to a clean demo state</span>
+php artisan test                  <span class="c"># run the full suite (63 tests)</span>
+php artisan route:list            <span class="c"># list all 87 routes</span>
+php artisan view:cache            <span class="c"># pre-compile Blade for speed</span>
+php artisan config:cache          <span class="c"># cache configuration</span></pre>
+
+<!-- ================= 18 ================= -->
+<h1 class="sec" id="s18"><span class="sec-num">18.</span> Presentation Preparation</h1>
+
+<h2>18.1 Suggested Demo Script (8&ndash;10 minutes)</h2>
+<table class="data">
+  <tr><th style="width:6%">#</th><th style="width:30%">Step</th><th>What to say / show</th></tr>
+  <tr><td class="num">1</td><td>Home page</td><td>Open with the problem: &ldquo;generic shops sell fixed products; a gift business sells compositions.&rdquo; Note the design reflects handmade Nepali craft.</td></tr>
+  <tr><td class="num">2</td><td>Shop &rarr; filter</td><td>Demonstrate search, category filter and sort. Mention soft-deleted and hidden products never appear.</td></tr>
+  <tr><td class="num">3</td><td>Product detail</td><td>Point out lead time, stock, artisan attribution and related products.</td></tr>
+  <tr><td class="num">4</td><td><strong>Gift-box builder</strong></td><td><strong>The main event.</strong> Pick Classic &rarr; Vintage Linen &rarr; add candles &rarr; watch the price update &rarr; over-fill past capacity to show the warning &rarr; add a message card with the counter.</td></tr>
+  <tr><td class="num">5</td><td>Dev tools (optional)</td><td>If asked how price tampering is prevented: show the POST body, point out no price is sent, and that the server recomputes everything.</td></tr>
+  <tr><td class="num">6</td><td>Cart as a guest</td><td>Add items, then log in as a customer &mdash; the cart survives. This demonstrates the merge feature live.</td></tr>
+  <tr><td class="num">7</td><td>Checkout &rarr; order</td><td>Save an address, choose COD, place the order. Show the order number and the status timeline.</td></tr>
+  <tr><td class="num">8</td><td>Admin panel</td><td>Log in as admin. Show the dashboard, then <strong>advance the new order from pending to crafting</strong> and open the order to show the recorded history.</td></tr>
+  <tr><td class="num">9</td><td>Tests</td><td>Run <code>php artisan test</code> live. 63 passing demonstrates the work is verified, not just written.</td></tr>
+  <tr><td class="num">10</td><td>Close</td><td>Restate the problem, the solution, and the honest limitations on the next slide.</td></tr>
+</table>
+
+<h2>18.2 Anticipated Questions</h2>
+<table class="data">
+  <tr><th style="width:38%">Question</th><th>Answer</th></tr>
+  <tr>
+    <td>Why is the price computed on the server?</td>
+    <td>Because the builder is a client-side component, any value it shows can be edited in the
+        browser. The server never reads a price from the request &mdash; it recomputes the whole
+        summary from the database and stores that. A test asserts this explicitly.</td>
+  </tr>
+  <tr>
+    <td>How do you stop someone buying more than you have?</td>
+    <td>Quantities are clamped to live stock during pricing, re-validated before checkout, and
+        decremented inside a database transaction so two simultaneous orders cannot oversell the
+        last unit.</td>
+  </tr>
+  <tr>
+    <td>What makes this different from a template?</td>
+    <td>Two things: the gift-box builder with server-authoritative composed pricing, and a
+        craft-oriented order pipeline (<em>crafting</em>, <em>packed</em>) with a full audit trail,
+        which a generic warehouse model does not have.</td>
+  </tr>
+  <tr>
+    <td>Why is payment status separate from order status?</td>
+    <td>Because they change independently. A cash-on-delivery order is <code>delivered</code> but
+        still <code>unpaid</code> until the money is collected. Collapsing them into one field
+        cannot represent that.</td>
+  </tr>
+  <tr>
+    <td>How is the guest cart handled?</td>
+    <td>Carts are keyed to the session, and on login a listener merges them into the customer's
+        cart. Gift boxes merge only when fully identical &mdash; two boxes differing by message
+        stay separate, because they are different products.</td>
+  </tr>
+  <tr>
+    <td>How do you prevent a customer seeing another customer's order?</td>
+    <td>Every order action compares the order's <code>user_id</code> with the authenticated user
+        and aborts with 403. The same ownership check guards cart lines. There is a test for it.</td>
+  </tr>
+  <tr>
+    <td>What did you struggle with?</td>
+    <td>The guest-cart merge was the hardest: it worked perfectly in a single-request test and
+        failed in the browser, because Laravel regenerates the session ID on login. Finding that
+        took real debugging &mdash; comparing what persisted between requests against what the
+        code assumed.</td>
+  </tr>
+  <tr>
+    <td>Is the payment gateway real?</td>
+    <td>No &mdash; eSewa and Khalti are simulated with generated transaction IDs. A real
+        integration needs merchant onboarding and callback verification, and is listed as future
+        work. Cash on delivery is fully real.</td>
+  </tr>
+  <tr>
+    <td>What would you build next?</td>
+    <td>Reviews with moderation, coupon codes (the <code>discount</code> column is already there),
+        a wishlist, real payment callbacks, and email notifications on status changes.</td>
+  </tr>
+  <tr>
+    <td>What is the weakest part?</td>
+    <td>The cart table accumulates abandoned guest rows. A scheduled cleanup command would prune
+        empty carts older than a week &mdash; a small but real piece of production hardening.</td>
+  </tr>
+</table>
+
+<h2>18.3 One-Minute Summary</h2>
+<div class="box key">
+  <b>Say this if you get only one minute</b>
+  &ldquo;Crafted For You is a Laravel e-commerce system for a handmade gift business. Its core
+  feature is a gift-box builder where a customer composes their own box &mdash; size, wrapping
+  style, contents and personal message &mdash; and sees the price update live, with the server
+  recalculating and validating everything so nothing can be tampered with. Around that I built
+  the full commerce flow: guest carts that merge on login, checkout with saved addresses, a
+  craft-oriented order pipeline with a full audit trail, and an admin panel managing seven
+  resources. It runs on MySQL with Tailwind and Alpine, and is covered by 63 passing automated
+  tests plus a 32-request HTTP smoke test with content assertions.&rdquo;
+</div>
+
+<!-- ================= 19 ================= -->
+<div class="page-break"></div>
+<h1 class="sec" id="s19"><span class="sec-num">19.</span> Limitations &amp; Future Enhancement</h1>
+
+<h2>19.1 Current Limitations</h2>
+<table class="data">
+  <tr><th style="width:32%">Limitation</th><th>Consequence</th></tr>
+  <tr><td>Payment gateways are simulated</td><td>No real money moves; transaction IDs are generated locally</td></tr>
+  <tr><td>No product reviews or ratings</td><td>Customers cannot see feedback before buying</td></tr>
+  <tr><td>No coupon or discount system</td><td>The <code>orders.discount</code> column exists but is always 0</td></tr>
+  <tr><td>No email or SMS notifications</td><td>Customers must check the site for status updates; mail is logged, not sent</td></tr>
+  <tr><td>No product image upload</td><td>Images are referenced by path; the admin cannot upload new ones from the UI</td></tr>
+  <tr><td>Abandoned guest carts accumulate</td><td>The <code>carts</code> table grows with empty rows; needs a scheduled prune</td></tr>
+  <tr><td>Single currency (NPR)</td><td>No multi-currency or exchange-rate support</td></tr>
+  <tr><td>No search indexing</td><td>Uses <code>LIKE</code> queries; fine at this scale, not at thousands of products</td></tr>
+  <tr><td>English interface only</td><td>Nepali language support is a natural next step</td></tr>
+</table>
+
+<h2>19.2 Future Enhancements</h2>
+<h2 style="font-size:11pt">Short term</h2>
+<ul>
+  <li><strong>Real payment integration</strong> &mdash; eSewa / Khalti callbacks with signature verification and a payment-pending state.</li>
+  <li><strong>Email notifications</strong> &mdash; order confirmation and status-change emails; queued so they never slow checkout.</li>
+  <li><strong>Image upload</strong> &mdash; drag-and-drop upload with thumbnail generation for products, artisans and box styles.</li>
+  <li><strong>Cart cleanup command</strong> &mdash; a scheduled job deleting empty guest carts older than seven days.</li>
+  <li><strong>Reviews with moderation</strong> &mdash; ratings plus admin approval before display.</li>
+</ul>
+<h2 style="font-size:11pt">Medium term</h2>
+<ul>
+  <li><strong>Coupon codes</strong> &mdash; percentage or fixed discount, expiry dates, usage limits, order-level validation.</li>
+  <li><strong>Wishlist</strong> &mdash; save products for later, with a &ldquo;move to cart&rdquo; action.</li>
+  <li><strong>Full-text search</strong> &mdash; move from <code>LIKE</code> to MySQL full-text indexes or Laravel Scout.</li>
+  <li><strong>Nepali localisation</strong> &mdash; bilingual interface, date and number formatting.</li>
+</ul>
+<h2 style="font-size:11pt">Longer term</h2>
+<ul>
+  <li><strong>Multi-vendor payouts</strong> &mdash; split each order's value among the artisans who made the items.</li>
+  <li><strong>Production tracking</strong> &mdash; hand a parcel to a courier and show the customer live progress.</li>
+  <li><strong>Recurring gift subscriptions</strong> &mdash; send the same configuration monthly.</li>
+  <li><strong>Box preview rendering</strong> &mdash; generate an image of the finished box from the chosen configuration.</li>
+  <li><strong>Analytics dashboard</strong> &mdash; revenue trends, best-selling categories, artisan performance.</li>
+</ul>
+
+<!-- ================= 20 ================= -->
+<h1 class="sec" id="s20"><span class="sec-num">20.</span> Conclusion</h1>
+<p>
+The project delivers a complete, working e-commerce system for a handmade gift business, built
+around the capability that distinguishes such a business from a generic store: a customer can
+compose their own gift box, and the server is the single authority on what that composition costs
+and whether it is even possible.
+</p>
+<p>
+Technically, it covers the full commerce lifecycle &mdash; catalogue, cart, checkout, order
+fulfilment and administration &mdash; across 87 routes, 14 domain tables, 14 models, 28
+controllers, 70 templates and 9,500+ lines of custom application code. It is not a demonstration of a single
+technique; it is a coherent system where the parts reinforce each other.
+</p>
+<p>
+The most valuable outcomes are not the line counts but the decisions behind them: pricing pushed
+to the server so it cannot be forged, order items snapshotted so history cannot be rewritten,
+payment status separated from order status because a COD parcel is delivered before it is paid,
+and guest carts merged by identity so two gift boxes that differ by a message stay distinct.
+</p>
+<p>
+The testing work is what gives confidence in those decisions &mdash; 63 automated tests covering
+pricing, capacity, stock, ownership and authorisation, plus a 32-request HTTP smoke test with
+content assertions that proved more valuable than the tests themselves, because it exposed an
+entire class of bug that returns HTTP 200 while silently doing nothing.
+</p>
+<p>
+Honest limitations &mdash; simulated payments, no reviews or coupons, no image upload &mdash; are
+documented with a prioritised plan rather than left implicit, and the schema already carries the
+column that coupons will need.
+</p>
+
+<div class="box key" style="margin-top:16pt">
+  <b>Closing statement for the presentation</b>
+  &ldquo;What began as a shopping cart became a system for composing something. The builder was
+  the hard part, but the value is in the discipline around it &mdash; the server that refuses to
+  take a client's word for the price, the order record that cannot be quietly rewritten, and the
+  tests that prove both.&rdquo;
+</div>
+
+<h2>Project Statistics</h2>
+<table class="data">
+  <tr><th style="width:38%">Metric</th><th style="width:16%">Count</th><th>Detail</th></tr>
+  <tr><td>Routes</td><td class="num">87</td><td>public, customer and admin groups</td></tr>
+  <tr><td>Database tables</td><td class="num">14</td><td>domain schema, plus framework tables</td></tr>
+  <tr><td>Migrations</td><td class="num">17</td><td>full foreign keys and ENUM constraints</td></tr>
+  <tr><td>Eloquent models</td><td class="num">14</td><td>with relationships, scopes and accessors</td></tr>
+  <tr><td>Controllers</td><td class="num">28</td><td>including 9 admin (6 resource CRUD + Orders, Dashboard, Admin base) and 9 auth</td></tr>
+  <tr><td>Form Requests</td><td class="num">14</td><td>centralised validation</td></tr>
+  <tr><td>Blade templates</td><td class="num">70</td><td>3 layouts (app, admin, guest) plus shared components</td></tr>
+  <tr><td>Model factories</td><td class="num">8</td><td>used by seeders and tests</td></tr>
+  <tr><td>Seeders</td><td class="num">9</td><td>idempotent demo data</td></tr>
+  <tr><td>Automated tests</td><td class="num">63</td><td>225 assertions, all passing</td></tr>
+  <tr><td>SVG assets</td><td class="num">48</td><td>hand-authored, resolution-independent</td></tr>
+  <tr><td>Total</td><td class="num">10,641</td><td>lines across 190 files, including 1,022 lines of tests</td></tr>
+  <tr><td>PHP (application)</td><td class="num">3,097</td><td>lines across 64 files</td></tr>
+  <tr><td>PHP (routes, database)</td><td class="num">1,452</td><td>lines across 37 files</td></tr>
+  <tr><td>Blade templates</td><td class="num">4,955</td><td>lines across 70 files</td></tr>
+  <tr><td>Test code</td><td class="num">1,022</td><td>lines across 16 files</td></tr>
+  <tr><td>CSS design system</td><td class="num">108</td><td>hand-written component layer</td></tr>
+  <tr><td>JavaScript</td><td class="num">7</td><td>Alpine handles the rest</td></tr>
+</table>
+
+<footer>Crafted For You &mdash; Handmade Personalized Gift Box E-Commerce System &nbsp;|&nbsp; Project Documentation</footer>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Carved Wooden Key Ring">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#F2E6CE"/>
+<stop offset="100%" stop-color="#DCC49E"/>
+</linearGradient>
+<filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#5B4636" flood-opacity="0.2"/>
+</filter>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<g opacity="0.45">
+<circle cx="116" cy="122" r="88" fill="#FFFFFF" opacity="0.2"/>
+<circle cx="706" cy="690" r="124" fill="#FFFFFF" opacity="0.13"/>
+</g>
+<g filter="url(#soft)"><rect x="272" y="252" width="256" height="320" rx="30" fill="#B08A50"/>
+<rect x="304" y="284" width="192" height="256" rx="18" fill="none" stroke="#7A5A34" stroke-width="6" opacity="0.6"/>
+<circle cx="400" cy="286" r="14" fill="#7A5A34"/>
+<g stroke="#7A5A34" stroke-width="6" opacity="0.4">
+<path d="M336 400c40-24 88-24 128 0"/>
+<path d="M336 448c40-24 88-24 128 0"/>
+</g>
+<circle cx="400" cy="366" r="12" fill="#7A5A34" opacity="0.7"/></g>
+<rect x="0" y="614" width="800" height="186" fill="#FFFFFF" opacity="0.88"/>
+<text x="400" y="692" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#4A3728" text-anchor="middle">Carved Wooden Key Ring</text>
+<text x="400" y="744" font-family="Verdana, Geneva, sans-serif" font-size="20" letter-spacing="6" fill="#B08A50" text-anchor="middle">HANDCRAFTED</text>
+
+</svg>

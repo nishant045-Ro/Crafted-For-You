@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="How we craft">
+<defs>
+<linearGradient id="bg2" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0%" stop-color="#F6EADB"/>
+<stop offset="100%" stop-color="#EAD6BC"/>
+</linearGradient>
+</defs>
+<rect width="1200" height="420" fill="url(#bg2)"/>
+<g stroke="#B98F52" stroke-width="3" stroke-dasharray="10 12" opacity="0.6" fill="none">
+<path d="M180 210h840"/>
+</g>
+<g fill="#8A5527" opacity="0.85">
+<circle cx="180" cy="210" r="34"/><circle cx="460" cy="210" r="34"/><circle cx="740" cy="210" r="34"/><circle cx="1020" cy="210" r="34"/>
+</g>
+<g font-family="Georgia, serif" font-size="30" fill="#FFF8F0" text-anchor="middle">
+<text x="180" y="221">1</text><text x="460" y="221">2</text><text x="740" y="221">3</text><text x="1020" y="221">4</text>
+</g>
+<g font-family="Verdana, sans-serif" font-size="23" fill="#4A3728" text-anchor="middle">
+<text x="180" y="290">Choose your items</text>
+<text x="460" y="290">Pick box &amp; style</text>
+<text x="740" y="290">Add your message</text>
+<text x="1020" y="290">We pack &amp; deliver</text>
+</g>
+</svg>

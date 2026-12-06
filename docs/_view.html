@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#fff} #g{width:100vw;height:100vh}</style>
+<script src="https://viewer.diagrams.net/js/viewer-static.min.js"></script>
+</head>
+<body>
+<div id="g" class="mxgraph"></div>
+<script>
+const file = new URLSearchParams(location.search).get('f') || 'use-case-diagram.drawio';
+fetch('/' + file).then(r => r.text()).then(xml => {
+  const el = document.getElementById('g');
+  el.setAttribute('data-mxgraph', JSON.stringify({ xml: xml, nav: false, toolbar: '', resize: true, border: 20 }));
+  GraphViewer.createViewerForElement(el);
+});
+</script>
+</body>
+</html>

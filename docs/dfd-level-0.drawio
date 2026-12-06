@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Crafted For You docs" version="24.7.17" type="device">
+  <diagram id="dfd0-crafted" name="DFD Level 0">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+<mxCell id="title" value="DFD Level 0 - Context Diagram" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#2F2A24;" vertex="1" parent="1"><mxGeometry x="40" y="18" width="1320" height="32" as="geometry"/></mxCell>
+<mxCell id="subtitle" value="Crafted For You - Local Handmade Personalized Gift Box E-Commerce System" style="text;html=1;align=left;verticalAlign=middle;fontSize=10.5;fontColor=#6B635A;" vertex="1" parent="1"><mxGeometry x="40" y="50" width="1320" height="18" as="geometry"/></mxCell>
+<mxCell id="proc" value="0&lt;br&gt;&lt;b&gt;Crafted For You&lt;/b&gt;&lt;br&gt;E-Commerce System" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FAF6EF;strokeColor=#B4633F;strokeWidth=2;fontSize=13;fontColor=#2F2A24;" vertex="1" parent="1"><mxGeometry x="560" y="280" width="300" height="200" as="geometry"/></mxCell>
+<mxCell id="guest" value="Guest (Visitor)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2ECE1;strokeColor=#2F2A24;strokeWidth=1.5;fontSize=14;fontStyle=1;fontColor=#2F2A24;" vertex="1" parent="1"><mxGeometry x="80" y="80" width="180" height="100" as="geometry"/></mxCell>
+<mxCell id="customer" value="Customer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2ECE1;strokeColor=#2F2A24;strokeWidth=1.5;fontSize=14;fontStyle=1;fontColor=#2F2A24;" vertex="1" parent="1"><mxGeometry x="80" y="560" width="180" height="100" as="geometry"/></mxCell>
+<mxCell id="admin" value="Admin" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2ECE1;strokeColor=#2F2A24;strokeWidth=1.5;fontSize=14;fontStyle=1;fontColor=#2F2A24;" vertex="1" parent="1"><mxGeometry x="1150" y="330" width="180" height="100" as="geometry"/></mxCell>
+<mxCell id="g1" style="edgeStyle=none;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#7A7268;strokeWidth=1.1;" edge="1" parent="1" source="guest" target="proc"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="560" y="330"/></Array></mxGeometry></mxCell>
+<mxCell id="gl1" value="browse, configure, cart" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#4A443C;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="300" y="205" width="230" height="16" as="geometry"/></mxCell>
+<mxCell id="g2" style="edgeStyle=none;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#7A7268;strokeWidth=1.1;" edge="1" parent="1" source="proc" target="guest"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="260" y="170"/></Array></mxGeometry></mxCell>
+<mxCell id="gl2" value="pages, price, cart summary" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#4A443C;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="290" y="255" width="250" height="16" as="geometry"/></mxCell>
+<mxCell id="c1" style="edgeStyle=none;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#7A7268;strokeWidth=1.1;" edge="1" parent="1" source="customer" target="proc"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="560" y="450"/></Array></mxGeometry></mxCell>
+<mxCell id="cl1" value="login, address, place order" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#4A443C;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="300" y="520" width="250" height="16" as="geometry"/></mxCell>
+<mxCell id="c2" style="edgeStyle=none;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#7A7268;strokeWidth=1.1;" edge="1" parent="1" source="proc" target="customer"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="260" y="640"/></Array></mxGeometry></mxCell>
+<mxCell id="cl2" value="confirmation, status timeline" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#4A443C;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="290" y="580" width="250" height="16" as="geometry"/></mxCell>
+<mxCell id="a1" style="edgeStyle=none;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#7A7268;strokeWidth=1.1;" edge="1" parent="1" source="admin" target="proc"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="880" y="360"/></Array></mxGeometry></mxCell>
+<mxCell id="al1" value="catalogue &amp; status updates" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#4A443C;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="905" y="338" width="230" height="16" as="geometry"/></mxCell>
+<mxCell id="a2" style="edgeStyle=none;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#7A7268;strokeWidth=1.1;" edge="1" parent="1" source="proc" target="admin"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="880" y="405"/></Array></mxGeometry></mxCell>
+<mxCell id="al2" value="dashboard, orders, reports" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#4A443C;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="905" y="415" width="230" height="16" as="geometry"/></mxCell>
+<mxCell id="note" value="Level 0 treats the whole application as a single process and shows only the external entities that exchange data with it." style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#4A443C;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="80" y="730" width="1000" height="30" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

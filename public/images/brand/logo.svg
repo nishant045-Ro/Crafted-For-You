@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Crafted For You">
+  <rect width="64" height="64" rx="16" fill="#B4552F"/>
+  <g fill="none" stroke="#FBF6EC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M47.6 23.4 32 14.4 16.4 23.4"/>
+    <path d="M20 26.5v20.1M44 26.5v20.1"/>
+    <path d="M14.5 50h35"/>
+    <path d="M32 14.4V50"/>
+  </g>
+</svg>

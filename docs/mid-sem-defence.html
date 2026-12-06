@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crafted For You — Mid-Semester Defence Notes</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    color: #1c1917;
+    font-size: 11.5pt;
+    line-height: 1.45;
+    margin: 0;
+  }
+  h1 { font-size: 22pt; margin: 0 0 4px; letter-spacing: -0.3px; }
+  h2 {
+    font-size: 14pt;
+    margin: 22px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #b45309;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 12pt; margin: 14px 0 4px; page-break-after: avoid; }
+  p { margin: 0 0 8px; }
+  ul, ol { margin: 4px 0 10px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  .sub { color: #57534e; font-size: 12pt; margin-bottom: 2px; }
+  .meta { color: #78716c; font-size: 10.5pt; margin-bottom: 14px; }
+  .banner {
+    background: #fff7ed;
+    border: 1px solid #fdba74;
+    border-left: 5px solid #c2410c;
+    padding: 10px 14px;
+    margin: 12px 0 16px;
+  }
+  .banner strong { color: #9a3412; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 10.5pt; }
+  th, td { border: 1px solid #e7e5e4; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #fafaf9; font-weight: 650; }
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 10pt; }
+  .step { page-break-inside: avoid; margin-bottom: 8px; }
+  .q { font-weight: 650; margin-bottom: 2px; }
+  .a { margin: 0 0 10px; }
+  .small { font-size: 10pt; color: #57534e; }
+  .footer-note { margin-top: 18px; font-size: 9.5pt; color: #78716c; }
+</style>
+</head>
+<body>
+
+<p class="sub">6th semester project · Mid-semester defence · 5 December</p>
+<h1>Crafted For You</h1>
+<p class="meta">Local handmade personalized gift-box e-commerce system · Progress for this defence: about 70–75%</p>
+
+<div class="banner">
+  <strong>What to tell the panel.</strong>
+  The shopping system is working end to end. A customer can browse handmade products, build a custom gift box, check out, and track the order. An admin can manage the catalogue and move the order through crafting and delivery. Real payment, order emails, and customer reviews are the remaining work after the final exam.
+</div>
+
+<h2>1. Project in one minute</h2>
+<p>Crafted For You is a web store for handmade gifts made by local artisans in Nepal. A customer can buy a single product, or build a gift box by choosing the box size, the style, a personalization option, and the items that go inside. Prices are in NPR. Shipping is Rs 150, and it becomes free when the cart reaches Rs 5,000.</p>
+<p>The store is built with Laravel 12, Blade, Tailwind CSS, and Laravel Breeze for login and registration. Data is stored in MySQL through Laravel migrations. Demo products, artisans, boxes, customers, and one sample order are loaded by seeders.</p>
+
+<h2>2. Why this is about 70% complete</h2>
+<p>The core of an e-commerce project is the path from catalogue to paid order, plus an admin side that can run the store. That path is implemented. What is left is the finishing layer: a real payment gateway, emails, reviews, a stock correction, and the written report.</p>
+<table>
+  <tr><th>Area</th><th>Status for this defence</th></tr>
+  <tr><td>Customer shop, product page, search, filters</td><td>Done</td></tr>
+  <tr><td>Artisan profiles</td><td>Done</td></tr>
+  <tr><td>Gift-box builder (the main feature)</td><td>Done</td></tr>
+  <tr><td>Cart for guests and logged-in users</td><td>Done</td></tr>
+  <tr><td>Checkout, orders, customer cancel</td><td>Done</td></tr>
+  <tr><td>Admin catalogue and order status</td><td>Done</td></tr>
+  <tr><td>Admin dashboard (revenue, orders, low stock)</td><td>Done</td></tr>
+  <tr><td>Login, register, profile</td><td>Done</td></tr>
+  <tr><td>Real payment (Khalti or eSewa)</td><td>After the exam</td></tr>
+  <tr><td>Order emails</td><td>After the exam</td></tr>
+  <tr><td>Customer reviews</td><td>After the exam</td></tr>
+  <tr><td>Final report, ER diagram, screenshots</td><td>After the exam</td></tr>
+</table>
+
+<h2>3. What is already built</h2>
+
+<h3>Customer side</h3>
+<ul>
+  <li>Home page with featured products and the gift-box idea.</li>
+  <li>Shop with search, category, artisan, price sort, rating sort, and in-stock filter.</li>
+  <li>Product detail page. Products belong to a category and an artisan. Sale price, stock, and lead time are stored.</li>
+  <li>Artisan list and artisan profile pages.</li>
+  <li>Gift-box builder. The customer picks a box size, an optional style, an optional personalization, the products inside, a recipient name, and a gift message. The box has a capacity. If too many items are chosen, the box is rejected.</li>
+  <li>Cart. Guests can add items before login. After login, the guest cart is merged into the user cart. Two different gift boxes are kept as two lines.</li>
+  <li>Checkout. The customer must be logged in, must pick a saved address, and chooses cash on delivery or a simulated online method.</li>
+  <li>My Orders. The customer can open an order and cancel it only while the status is still “Order Placed”.</li>
+  <li>Addresses: add, delete, and set a default address. Profile update is included from Breeze.</li>
+</ul>
+
+<h3>Admin side</h3>
+<ul>
+  <li>Dashboard: revenue, order count, pending orders, products, customers, artisans, gift boxes sold, average order, last 14 days of sales, top products, and low-stock products (stock of 5 or less).</li>
+  <li>Products: create, edit, activate or hide, feature, and restore a deleted product.</li>
+  <li>Categories, box sizes, box styles, and personalization options, each with an active or inactive toggle.</li>
+  <li>Artisans: create, edit, and mark as verified. Artisans are store records. They do not log in as sellers.</li>
+  <li>Orders: list, open, and change status.</li>
+</ul>
+<p>Only a user whose role is <span class="mono">admin</span> can open <span class="mono">/admin</span>. A normal customer gets a 403 page. A customer can open only their own order. An admin can also open a customer order.</p>
+
+<h3>Order status flow</h3>
+<p>Pending (Order Placed) → Crafting (Being Crafted) → Packed (Packed &amp; Ready) → Shipped (Out for Delivery) → Delivered. Cancelled is a separate end state. Each change is saved in an order status history with a note and the user who changed it. The order number looks like <span class="mono">CFY-251205-AB3K9</span>. The shipping address is copied onto the order, so a later address edit does not change an old order.</p>
+
+<h3>How money is handled right now</h3>
+<p>Say this clearly. Payment is simulated.</p>
+<ul>
+  <li>Cash on delivery is stored as unpaid.</li>
+  <li>Any other method is stored as paid, with a generated transaction id such as <span class="mono">KHALTI-A1B2C3D4</span>. No money is taken from a real gateway.</li>
+  <li>A discount field exists on the order and is always 0. Coupons are not part of this phase.</li>
+</ul>
+
+<h2>4. Main data</h2>
+<table>
+  <tr><th>Table / model</th><th>What it stores</th></tr>
+  <tr><td>users</td><td>Customer or admin. Phone, province, city. Password is hashed.</td></tr>
+  <tr><td>artisans</td><td>Maker profile linked optionally to a user. Verification flag.</td></tr>
+  <tr><td>categories, products</td><td>Catalogue. Product has price, sale price, stock, image, active and featured flags.</td></tr>
+  <tr><td>box_sizes, box_styles, personalization_options</td><td>Pieces used by the gift-box builder, each with a price.</td></tr>
+  <tr><td>carts, cart_items, cart_item_contents</td><td>Normal products and gift boxes. Box contents are separate rows.</td></tr>
+  <tr><td>addresses</td><td>Customer shipping addresses, one of which can be the default.</td></tr>
+  <tr><td>orders, order_items, order_status_histories</td><td>Placed order, line snapshot, and status timeline.</td></tr>
+</table>
+
+<h2>5. Demo script for 5 December</h2>
+<p>Rehearse this once the night before. Stay on these screens. Do not open code unless they ask.</p>
+<ol>
+  <li class="step"><strong>Home.</strong> Say the store sells handmade gifts from local artisans, and the special part is building a personalized box.</li>
+  <li class="step"><strong>Shop.</strong> Filter by a category or search a product name. Open one product and add it to the cart.</li>
+  <li class="step"><strong>Gift-box builder.</strong> This is the part to slow down on. Pick a size, a style, a personalization, two or three products, a recipient name, and a short message. Show that the price updates from the box, the style, the personalization, and the products. If you have time, show that an overfilled box is rejected.</li>
+  <li class="step"><strong>Cart.</strong> Show both the single product and the gift box. Mention that a guest can fill the cart and it is kept after login.</li>
+  <li class="step"><strong>Login as a customer</strong> if you started as a guest, then open checkout. Pick an address. Place the order as cash on delivery so you can honestly say it is unpaid.</li>
+  <li class="step"><strong>My Orders.</strong> Open the new order. Point at the order number, the gift-box contents, the address snapshot, and the status “Order Placed”.</li>
+  <li class="step"><strong>Log out and log in as admin.</strong> Open the dashboard, then the same order, and move it to “Being Crafted”. Say the customer can no longer cancel it online after that.</li>
+</ol>
+
+<h3>Logins after seeding</h3>
+<table>
+  <tr><th>Role</th><th>Email</th><th>Password</th></tr>
+  <tr><td>Admin</td><td>admin@craftedforyou.test</td><td>password</td></tr>
+  <tr><td>Customer</td><td>aarav@example.com</td><td>password</td></tr>
+</table>
+<p class="small">Other seeded customers use the same password: samiksha@example.com, nishchal@example.com, pratiksha@example.com, bipul@example.com. These are demo accounts only.</p>
+
+<h2>6. If they ask these questions</h2>
+
+<p class="q">Why is this not a normal shopping site?</p>
+<p class="a">A normal site sells fixed products. This one also lets the customer compose a gift: box size, look, message, and the handmade items inside. The price and the stock of those inner items are calculated by the system, not typed in by hand.</p>
+
+<p class="q">How is the gift-box price calculated?</p>
+<p class="a">Box base price, plus the style price adjustment, plus the personalization price, plus each inner product’s current price times its quantity. That total is the unit price of one box. If the customer orders two of that box, the line total is the unit price times two.</p>
+
+<p class="q">How do you stop a customer from opening someone else’s order?</p>
+<p class="a">The order page checks that the order belongs to the logged-in user. An admin is allowed through. Admin pages use a separate middleware that checks the admin role.</p>
+
+<p class="q">Is the payment real?</p>
+<p class="a">No. For the mid-semester demo it is simulated. Cash on delivery stays unpaid. Online methods are marked paid with a fake transaction id. Khalti or eSewa is planned for the final phase.</p>
+
+<p class="q">What happens to stock?</p>
+<p class="a">When the order is placed, product stock is reduced. If the customer cancels while the order is still pending, stock is put back. Be honest if they push further: ordering more than one of the same gift box does not yet multiply the inner-item stock deduction. That correction is the first task of the remaining 30%.</p>
+
+<p class="q">Can an artisan log in and manage their own products?</p>
+<p class="a">Not in this phase. Artisans are profiles managed by the admin. A seller login is not in the remaining plan, so the project stays focused on the gift box and the store.</p>
+
+<p class="q">What will you finish after the exam?</p>
+<p class="a">Stock correction, one real Nepali payment gateway, order emails, reviews that only a customer with a delivered order can write, and the project report with diagrams and screenshots.</p>
+
+<h2>7. What I will do after the final exam (the last 30%)</h2>
+<ol>
+  <li><strong>Fix stock.</strong> When a gift box quantity is more than 1, reduce and restore stock by inner quantity times box quantity. Also check the same product across a normal cart line and a gift box together, so the store cannot sell more than it has.</li>
+  <li><strong>One real payment method.</strong> Integrate Khalti or eSewa. Keep cash on delivery as it is. Only mark the order paid after the gateway confirms the payment.</li>
+  <li><strong>Two emails.</strong> One when the order is placed, and one when the admin changes the status.</li>
+  <li><strong>Product reviews.</strong> A customer can review a product only after an order containing that product is delivered. The shop already sorts by rating; this will make that rating come from real reviews.</li>
+  <li><strong>Report.</strong> Problem statement, objectives, ER diagram, main use cases, screenshots of the demo above, and a short “remaining work” note that matches this page.</li>
+</ol>
+<p>I am not adding a wishlist, coupon codes, an artisan seller dashboard, or a mobile app. Those would spread the project thinner without helping the defence.</p>
+
+<h2>8. One-slide summary you can read aloud</h2>
+<p>Crafted For You is a Laravel store for handmade gifts. About 70% is complete: catalogue, artisan pages, gift-box builder, cart, checkout, customer orders, and a full admin panel with order tracking. Payment is simulated for this defence. After the exam I will correct gift-box stock, connect Khalti or eSewa, send order emails, add reviews, and submit the report.</p>
+
+<p class="footer-note">Prepared from the current project code for the mid-semester defence on 5 December. Demo passwords are for the local seeded database only.</p>
+
+</body>
+</html>

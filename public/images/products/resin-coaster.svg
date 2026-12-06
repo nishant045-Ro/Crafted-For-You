@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Resin Art Coaster">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#EDEBE2"/>
+<stop offset="100%" stop-color="#D5D2C8"/>
+</linearGradient>
+<filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#5B4636" flood-opacity="0.2"/>
+</filter>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<g opacity="0.45">
+<circle cx="116" cy="122" r="88" fill="#FFFFFF" opacity="0.2"/>
+<circle cx="706" cy="690" r="124" fill="#FFFFFF" opacity="0.13"/>
+</g>
+<g filter="url(#soft)"><circle cx="400" cy="418" r="140" fill="#9C8F7C"/>
+<path d="M330 372c26-34 74-46 112-24 34 20 40 62 8 86-28 22-76 18-100-6-16-16-32-34-20-56z" fill="#FFFFFF" opacity="0.4"/>
+<circle cx="366" cy="342" r="16" fill="#FFFFFF" opacity="0.55"/>
+<path d="M300 566c34 20 166 20 200 0" stroke="#6B6151" stroke-width="7" fill="none" opacity="0.35"/></g>
+<rect x="0" y="614" width="800" height="186" fill="#FFFFFF" opacity="0.88"/>
+<text x="400" y="692" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#4A3728" text-anchor="middle">Resin Art Coaster</text>
+<text x="400" y="744" font-family="Verdana, Geneva, sans-serif" font-size="20" letter-spacing="6" fill="#9C8F7C" text-anchor="middle">HANDCRAFTED</text>
+
+</svg>

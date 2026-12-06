@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Anita Rai">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#F2E6CE"/>
+<stop offset="100%" stop-color="#DCC49E"/>
+</linearGradient>
+</defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<circle cx="200" cy="158" r="66" fill="#B08A50" opacity="0.9"/>
+<path d="M68 372c0-72 59-118 132-118s132 46 132 118z" fill="#B08A50" opacity="0.75"/>
+<text x="200" y="182" font-family="Georgia, serif" font-size="58" font-weight="bold" fill="#FFF8F0" text-anchor="middle">AR</text>
+</svg>
