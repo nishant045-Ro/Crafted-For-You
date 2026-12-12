@@ -1,11 +1,11 @@
-* text=auto eol=lf
+﻿# Keep GitHub language stats honest (this project is PHP, not CSS)
+_unused-templates/** linguist-vendored
+docs/** linguist-documentation
+public/** linguist-vendored
 
-*.blade.php diff=html
-*.css diff=css
-*.html diff=html
-*.md diff=markdown
-*.php diff=php
-
-/.github export-ignore
-CHANGELOG.md export-ignore
-.styleci.yml export-ignore
+# Make sure the real application code counts
+app/** linguist-detectable
+resources/views/** linguist-detectable
+database/** linguist-detectable
+routes/** linguist-detectable
+tests/** linguist-detectable
